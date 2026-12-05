@@ -12,14 +12,14 @@ const app=$("app"),track=$("track");
 /* ---------- per-shelf look ---------- */
 const STYLE={
   gc:{id:"gc",rc:0.03,re:0.2,hue:258,ratio:.712,depth:.105,edge:.022,caseColor:"#16161b",caseSide:"#0b0b0e",spineInk:"#e8e8f0",band:{bg:"#26262e",fg:"#c3c3cf",label:"GAMECUBE"},spineBand:{bg:"#2c2c35",fg:"#c3c3cf",label:"GCN"},tint:["#3a2a86","#120d2c"],glow:"#9d8cff"},
-  wii:{id:"wii",rc:0.04,re:0.22,hue:205,ratio:0.711,depth:0.104,edge:.03,caseColor:"#f2f3f5",caseSide:"#d9dbe0",spineInk:"#4a4f58",band:{bg:"#ffffff",fg:"#8e949e",label:"Wii"},spineBand:{bg:"#ffffff",fg:"#8e949e",label:"Wii"},tint:["#2f7bff","#0b2a7a"],glow:"#9fd0ff"},
+  wii:{id:"wii",rc:0.04,re:0.22,hue:205,ratio:0.711,depth:0.104,edge:.01 /* (fork) thinner frame */,caseColor:"#f2f3f5",caseSide:"#d9dbe0",spineInk:"#4a4f58",band:{bg:"#ffffff",fg:"#8e949e",label:"Wii"},spineBand:{bg:"#ffffff",fg:"#8e949e",label:"Wii"},tint:["#2f7bff","#0b2a7a"],glow:"#9fd0ff"},
   wiiu:{id:"wiiu",rc:0.04,re:0.22,hue:194,ratio:0.711,depth:0.104,edge:.03,caseColor:"#1d8fd1",caseSide:"#146ea6",spineInk:"#ffffff",band:{bg:"#1d8fd1",fg:"#ffffff",label:"Wii U"},spineBand:{bg:"#ffffff",fg:"#1d8fd1",label:"Wii U"},tint:["#0f6fb0","#04203a"],glow:"#6fd0ff"},
-  sw:{id:"sw",rc:0.06,re:0.28,hue:355,ratio:0.612,depth:0.096,edge:.035,wrap:1,openSide:"#d8101f" /* (fork) the opening side of the case is red, not the white paper behind the clear plastic */,caseColor:"rgba(255,255,255,0.22)",caseSide:"rgba(255,255,255,0.22)",spineInk:"#1f2024" /* on the white sheet behind the clear case */,band:{bg:"#d8101f",fg:"#ffffff",label:"SWITCH"},spineBand:{bg:"#d8101f",fg:"#ffffff",label:"SW"},tint:["#7a2bd6","#2a0b4e"],glow:"#ff6470"},
+  sw:{id:"sw",rc:0.06,re:0.28,hue:355,ratio:0.612,depth:0.096,edge:.035,wrap:1,openSide:"#d8101f" /* (fork) the opening side of the case is red, not the white paper behind the clear plastic */,caseColor:"rgba(238,241,246,0.9)",caseSide:"rgba(222,227,234,0.9)" /* (fork) white, a little see-through: fully clear let the art's glow tint the frame */,spineInk:"#1f2024" /* on the white sheet behind the clear case */,band:{bg:"#d8101f",fg:"#ffffff",label:"SWITCH"},spineBand:{bg:"#d8101f",fg:"#ffffff",label:"SW"},tint:["#7a2bd6","#2a0b4e"],glow:"#ff6470"},
   sw2:{id:"sw2",rc:0.06,re:0.28,hue:352,ratio:0.612,depth:0.096,edge:.035,wrap:1,caseColor:"#e60012",caseSide:"#ad000d",spineInk:"#ffffff",band:{bg:"#e60012",fg:"#ffffff",label:"SWITCH 2"},spineBand:{bg:"#e60012",fg:"#ffffff",label:"SW2"},tint:["#16608f","#071a2e"],glow:"#ff5a66"}, // Switch 2: the brighter red case, "SWITCH 2" band; a blue backdrop (the Joy-Con 2 accents) tells it from the Switch shelf
   ps4:{id:"ps4",rc:0.065,re:0.26,hue:216,ratio:0.787,depth:0.089,edge:.03,caseColor:"#1d4ed8",caseSide:"#153a9e",spineInk:"#ffffff",band:{bg:"#1d4ed8",fg:"#ffffff",label:"PS4"},spineBand:{bg:"#1d4ed8",fg:"#ffffff",label:"PS4"},tint:["#1e3a8a","#0b1533"],glow:"#6aa6ff"},
   ps5:{id:"ps5",rc:0.065,re:0.26,hue:220,ratio:0.787,depth:0.089,edge:.03,caseColor:"#2b62d9",caseSide:"#1f4cb3",spineInk:"#111318",band:{bg:"#ffffff",fg:"#111318",label:"PS5"},spineBand:{bg:"#ffffff",fg:"#111318",label:"PS5"},tint:["#24345e","#0a0f1f"],glow:"#9ec2ff"}, // PS5: the blue case, a white band with the black PS5 logo
-  ps3:{id:"ps3",rc:0.065,re:0.26,hue:221,ratio:0.787,depth:0.1,edge:.03,caseColor:"#203553",caseSide:"#16263f",spineInk:"#ffffff",band:{bg:"#0c0d10",fg:"#ffffff",label:"PS3"},spineBand:{bg:"#0c0d10",fg:"#ffffff",label:"PS3"},tint:["#24406e","#090f1e"],glow:"#7ab4ff"},
-  ps2:{id:"ps2",rc:0.035,re:0.2,hue:226,ratio:0.711,depth:0.104,edge:.03,caseColor:"#0b0b0e",caseSide:"#050507",spineInk:"#ffffff",band:{bg:"#0b0b0e",fg:"#dfe6ff",label:"PS2"},spineBand:{bg:"#0b0b0e",fg:"#dfe6ff",label:"PS2"},tint:["#1b2a7a","#070b24"],glow:"#8fa6ff"},
+  ps3:{id:"ps3",rc:0.065,re:0.26,hue:221,ratio:0.771 /* (fork) the real case: 135 x 175 mm */,depth:0.1,edge:.03,gap:.079 /* (fork) clear plastic above the sheet (10% less than .09) */,rcTop:.05 /* (fork) rounder top corners, like a Blu-ray case */,thick:.08 /* (fork) 14 mm thick */,caseColor:"rgba(236,240,245,0.9)",caseSide:"rgba(214,220,229,0.9)",spineInk:"#1f2024",band:{bg:"#0c0d10",fg:"#ffffff",label:"PS3"},spineBand:{bg:"#0c0d10",fg:"#ffffff",label:"PS3"},tint:["#24406e","#090f1e"],glow:"#7ab4ff"},
+  ps2:{id:"ps2",rc:0.035,re:0.2,hue:226,ratio:0.711,depth:0.104,edge:.01 /* (fork) thinner frame */,caseColor:"#0b0b0e",caseSide:"#050507",spineInk:"#ffffff",band:{bg:"#0b0b0e",fg:"#dfe6ff",label:"PS2"},spineBand:{bg:"#0b0b0e",fg:"#dfe6ff",label:"PS2"},tint:["#1b2a7a","#070b24"],glow:"#8fa6ff"},
   x360:{id:"x360",rc:0.04,re:0.22,hue:115,ratio:0.711,depth:0.104,edge:.018,wrap:1 /* (beta.11) one printed sheet round front, spine and back, as on the real case; it looked like three inlays */,caseColor:"#1a7f1a",caseSide:"#0f5a12",spineInk:"#ffffff",band:{bg:"#107c10",fg:"#ffffff",label:"XBOX 360"},spineBand:{bg:"#107c10",fg:"#ffffff",label:"X360"},tint:["#145a16","#061a07"],glow:"#7ee87e"},
   xboxone:{id:"xboxone",rc:0.04,re:0.22,hue:118,ratio:0.711,depth:0.104,edge:.03,caseColor:"#107c10",caseSide:"#0b580b",spineInk:"#ffffff",band:{bg:"#107c10",fg:"#ffffff",label:"XBOX ONE"},spineBand:{bg:"#107c10",fg:"#ffffff",label:"XBOX ONE"},tint:["#145a16","#061a07"],glow:"#7ee87e"}, // (supalii's fork)
   psp:{id:"psp",rc:0.055,re:0.24,hue:235,ratio:0.589,depth:0.14,edge:.03,caseColor:"#101014",caseSide:"#07070a",spineInk:"#e8e8f0",band:{bg:"#0a0a0d",fg:"#ffffff",label:"PSP"},spineBand:{bg:"#0a0a0d",fg:"#ffffff",label:"PSP"},tint:["#4a4f63","#0b0c12"],glow:"#cfd6ff"},
@@ -377,7 +377,7 @@ function measure(){
   bh=(vw<760?Math.min(vh*.32,vw*.42/s.ratio):Math.min(vh*.4,vw*.22/s.ratio,fxOn?620:520))*bScale;
   const b=boxShape(s,(cur()||{}).id);
   bw=bh*s.ratio;bd=bh*b.depth;
-  const a=app.style;a.setProperty("--bw",bw+"px");a.setProperty("--bh",bh+"px");a.setProperty("--bd",bd+"px");a.setProperty("--edge",(bh*b.edge)+"px");
+  const a=app.style;a.setProperty("--bw",bw+"px");a.setProperty("--bh",bh+"px");a.setProperty("--bd",bd+"px");a.setProperty("--gap",s.gap||0);a.setProperty("--rct",s.rcTop?(bh*s.rcTop)+"px":"");a.setProperty("--edge",(bh*b.edge)+"px");
   // Cases are laid out OS× larger and scaled back down in their transform. Chrome rasterises a layer under
   // perspective at its layout size, so the selected case (pushed towards the camera) would otherwise be
   // magnified from a small raster and go soft; oversampling keeps covers crisp at the screen's real resolution.
@@ -388,9 +388,10 @@ function applyCase(){const s=st(),a=app.style;a.setProperty("--case",s.caseColor
 // the PC ones) draw their boxes to that case's shape: as thick, the same clear border round the sheet, the same corners, the
 // sheet running round the spine. So the box you pick is the case that comes off the shelf. PC shelves keep their own.
 // sys: the shelf the game opens from in Inspect.
+const FORK_NO_SPINE_EDGE=new Set(["psx","ps2","wii"]); // (fork) the shiny frame keeps its top, bottom and open side only
 function boxShape(os,sys){
-  const m=window.Inspect3D&&Inspect3D.caseShape(sys),depth=m?m.depth:os.ratio*os.depth,edge=m?m.edge:os.ratio*os.edge;
-  return {depth,edge,edgeIn:m||os.wrap?0:edge /* wrap: the sheet runs on round the spine, no border on that side */,rc:m?m.rc:os.ratio*(os.rc||.03),re:depth*(os.re||.3)};
+  const m=window.Inspect3D&&Inspect3D.caseShape(sys),depth=os.thick||(m?m.depth:os.ratio*os.depth),edge=m?m.edge:os.ratio*os.edge;
+  return {depth,edge,edgeIn:m||os.wrap||FORK_NO_SPINE_EDGE.has(os.id)?0:edge /* wrap: the sheet runs on round the spine, no border on that side; (fork) PS1, PS2 and Wii: none on the spine side either */,rc:m?m.rc:os.ratio*(os.rc||.03),re:depth*(os.re||.3)};
 }
 // the printed sheet's colour where no art covers it (the 3D case prints its spine on it): white paper behind a clear case
 const paperOf=os=>window.Inspect3D?Inspect3D.paperOf({sys:os.id,caseColor:os.caseColor,caseSide:os.caseSide}):os.caseColor;
@@ -399,6 +400,7 @@ const paperOf=os=>window.Inspect3D?Inspect3D.paperOf({sys:os.id,caseColor:os.cas
 // drift past WIN+4 are taken down again, so a 500-game shelf costs the same as a 30-game one.
 const WIN=()=>(fxOn?13:9)+2;
 function build(){
+  if(window.Shelf3D&&Shelf3D.on)Shelf3D.reset();
   track.innerHTML="";slots=[];coverQ=[];
   shelves.forEach(sh=>sh.items.forEach(g=>{if(g.kind==="random"&&(g.revealed||g.pick)){g.revealed=false;g.pick=null;clearTimeout(g.revealT)}}));
   const has=shelves.length>0;$("empty").hidden=has;$("info").hidden=!has;$("hints").hidden=!has;
@@ -419,10 +421,12 @@ function mount(s){
   slot.innerHTML=`<div class="box"><div class="face f-front"><img alt="" draggable="false" decoding="async" crossorigin="anonymous"><div class="dim"></div><div class="glare"></div><div class="sheen"></div></div><div class="face f-back"></div>
       <div class="face f-left"><div class="spine-band"></div><div class="spine-title"></div></div><div class="face f-right spine2"><div class="spine-band"></div><div class="spine-title"></div></div><div class="face bev bev-fl"></div><div class="face bev bev-fr"></div><div class="face bev bev-bl"></div><div class="face bev bev-br"></div></div>`;
   const os=stOf(g);
+  if(os.id==="ps3")slot.querySelector(".f-front").insertAdjacentHTML("beforeend",'<div class="bd-logo"></div>'); // (fork) the Blu-ray mark on the clear bar above the sheet
+  if(os.id==="n64"||os.id==="gba")slot.classList.add("twin"); // (fork) a spine on both sides, as on the real boxes
   const gScale=(cfgInfo&&cfgInfo.config&&cfgInfo.config.ui&&cfgInfo.config.ui.gameScale&&cfgInfo.config.ui.gameScale[g.id])||1;
   if(os!==sh||gScale!==1){
     const b=boxShape(os,(shelfFor(g)||{}).id),size=f=>`calc(var(--ch) * ${f*gScale})`;
-    [["--bw",os.ratio],["--bh",1],["--bd",b.depth],["--edge",b.edge],["--edge-in",b.edgeIn],["--rc",b.rc],["--re",b.re]].forEach(([k,f])=>slot.style.setProperty(k,size(f)));
+    [["--bw",os.ratio],["--bh",1],["--bd",b.depth],["--edge",b.edge],["--edge-in",b.edgeIn],["--rc",b.rc],["--re",b.re]].forEach(([k,f])=>slot.style.setProperty(k,size(f)));slot.style.setProperty("--gap",os.gap||0);slot.style.setProperty("--rct",os.rcTop?size(os.rcTop):"");
     if(os!==sh){
       slot.style.setProperty("--case",os.caseColor);slot.style.setProperty("--case-side",os.caseSide);slot.style.setProperty("--spine-ink",os.spineInk);slot.style.setProperty("--paper",paperOf(os));
     }
@@ -434,7 +438,7 @@ function mount(s){
   slot.querySelectorAll(".spine-band").forEach(band=>{band.style.background=os.spineBand.bg;band.style.color=os.spineBand.fg;band.textContent=g.kind==="emulator"?"EMU":g.kind==="setup"?"ADD":os.spineBand.label});
   slot.querySelectorAll(".spine-title").forEach(t=>t.textContent=g.title);
   // (beta.10) Android: the spine's small copy sized like the front's (thumb), not the 1024 px display copy, on every case made
-  if(g.art&&g.art.spine){const su=ANDROID?thumb(g.art.spine,bh*OS):g.art.spine;slot.querySelectorAll(".f-left").forEach(face=>{const sp=new Image();sp.className="spine-img";sp.alt="";sp.draggable=false;sp.decoding="async";sp.src=su;sp.onerror=()=>sp.remove();face.appendChild(sp)})}
+  if(g.art&&g.art.spine){const su=ANDROID?thumb(g.art.spine,bh*OS):g.art.spine;slot.querySelectorAll(slot.classList.contains("twin")?".f-left,.f-right":".f-left").forEach(face=>{const sp=new Image();sp.className="spine-img";sp.alt="";sp.draggable=false;sp.decoding="async";sp.src=su;sp.onerror=()=>sp.remove();face.appendChild(sp)})}
   slot.style.setProperty("--glow",hsl(g.hue,90,62));
   if(isGame(g)){
     slot.setAttribute("draggable","true");
@@ -486,9 +490,10 @@ function mount(s){
   slot.style.transition="none"; // appears in place; transitions resume after its first frame
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(s.el===slot)slot.style.transition=""}));
 }
-function unmount(s){if(!s.el)return;s.img.removeAttribute("src");s.el.remove();Object.assign(s,{el:null,box:null,img:null,glare:null,back:null,drawn:false,backDrawn:false,coverP:null})}
+function unmount(s){if(!s.el)return;if(window.Shelf3D&&Shelf3D.on)Shelf3D.remove(s);s.img.removeAttribute("src");s.el.remove();Object.assign(s,{el:null,box:null,img:null,glare:null,back:null,drawn:false,backDrawn:false,coverP:null})}
 const mounted=()=>slots.filter(s=>s.el);
 function layout(instant){
+  s3dSync();
   const fresh=track.classList.contains("fresh"),win=WIN(),inv=(1/OS).toFixed(4);let reflow=false,later=false;
   // Android: a step along the shelf builds and takes down no cases itself. The two cases just past the visible end (still
   // invisible, .far) are built a moment later, one per task after the frame that starts the slide (shelfTidy), so the
@@ -508,18 +513,45 @@ function layout(instant){
   $("counter").innerHTML=slots.length?`<b>${sel+1}</b> / ${slots.length}`:"";
 }
 // where one case sits for the current selection (layout() and shelfTidy())
+// (fork) EXPERIMENTAL 3D shelf (shelf3d.js): for a console whose case model is there (PS2), with Settings → "3D shelf" on, one WebGL canvas draws the
+// real models where the page's own cases sit; those stay in place, invisible (#track.s3d), for clicks, drag and drop and the keyboard
+let s3dBusy=false;
+const s3dHooks={
+  front:g=>thumb(frontUrl(g),bh*1.1),
+  back:(g,force)=>g.art&&g.art.back?thumb(g.art.back,bh*1.1):(force?backUrl(g):null),
+  spine:g=>g.art&&g.art.spine?g.art.spine:null,
+  spineStyle:g=>{const os=stOf(g);return {bg:os.caseColor,ink:os.spineInk||"#ffffff"}},
+  onStop:()=>track.classList.remove("s3d"),
+  onFail:()=>{try{toast("The 3D shelf isn't available here: back to the normal shelf")}catch{}}
+};
+function s3dSync(){
+  const S=window.Shelf3D;if(!S)return; // (fork) it used to bail out on Android too; now the 3D shelf is tried there as well (Settings: 3D shelf, off by default)
+  const sh=cur(),want=!!(sh&&sh.id&&cfgInfo&&cfgInfo.config&&cfgInfo.config.ui&&cfgInfo.config.ui.shelf3d&&S.supports(sh.id));
+  if(want&&!(S.on&&S.id===sh.id)){if(s3dBusy)return;s3dBusy=true;
+    S.start(sh.id,$("scene"),s3dHooks).then(ok=>{s3dBusy=false;if(ok){track.classList.add("s3d");layout(true)}else if(S.failed)toast("The 3D shelf couldn't start: using the normal shelf")}).catch(()=>{s3dBusy=false})}
+  else if(!want&&S.on)S.stop();
+}
+const s3dOn=()=>!!(window.Shelf3D&&Shelf3D.on&&Shelf3D.id===(cur()||{}).id);
+// (fork) Settings: 3D shelf reflections of the neighbouring cases (on unless switched off); the selected case keeps its own
+const s3dReflNear=()=>{const u=cfgInfo&&cfgInfo.config&&cfgInfo.config.ui;return !(u&&u.shelf3dRefl===false)};
+const REFL_NEAR=3; // (fork) how many cases each side of the selected one still reflect (the reflections are the costly part of the shelf); 0 = only the selected
+// (fork) the angle the side cases turn to: 60° for thin cases, down to about 26° for thick boxes (GBA, N64, NES), whose spine otherwise read far too wide
+const sideAng=s=>{if(s.sideAng==null){const dp=+(stOf(s.g)||{}).depth||.1;const cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));s.sideAng=Math.round(60-6*cl((dp-.06)/.06,0,1)-28*cl((dp-.12)/.08,0,1))}return s.sideAng};
+// (fork) the 3D shelf turns every side case the same way: sideAng's extra turn-back for thick boxes (N64, GBA) was made for the CSS boxes, whose spines read too wide, and left the 3D ones almost facing front
+const sideAng3=s=>{const dp=+(stOf(s.g)||{}).depth||.1;return Math.round(60-6*Math.max(0,Math.min(1,(dp-.06)/.06)))};
 function place(s,i,win,inv){
   const d=i-sel,ad=Math.abs(d),sg=Math.sign(d);
   // Selected game sits forward with clear space on each side; the rest recede in a tight angled stack.
   // The selected box turns slightly so you see its spine and thickness; side boxes turn 60° so their spines read like a shelf.
   let x=0,z=bw*1.05,ry=22;
-  if(d!==0){x=sg*(bw*1.22+(ad-1)*(bw*.22+bd*.9));z=-bw*.7-ad*6;ry=-sg*60}
+  if(d!==0){x=sg*(bw*1.22+(ad-1)*(bw*.22+bd*.9));z=-bw*.7-ad*6;ry=-sg*sideAng(s)}
   // (Android) a case already out of sight (.far, its fade-out over, or built there) that stays out of sight takes its new
   // place at once (.gone: no transform transition). Chromium runs an animation of something invisible on the main thread,
   // not the compositor, so that one hidden case made the page restyle and draw a frame every vsync for the whole slide
   if(ANDROID){const far=ad>win-2,was=s.el.classList.contains("far"),now=performance.now();if(far&&!was)s.farAt=s.fresh?0:now+450;s.fresh=false;s.el.classList.toggle("gone",far&&was&&now>=(s.farAt||0))}
-  s.el.classList.toggle("far",ad>win-2);s.el.classList.toggle("sel",d===0);s.el.classList.toggle("rside",d>0);if(ANDROID)s.el.classList.toggle("near",ad<=1);
+  s.el.classList.toggle("far",ad>win-2);s.el.classList.toggle("sel",d===0);s.el.classList.toggle("rfl",ad<=REFL_NEAR); /* (fork) only the selected case and its nearest neighbours keep a floor reflection (setup.css) */s.el.classList.toggle("rside",d>0);if(ANDROID)s.el.classList.toggle("near",ad<=1);
   s.el.style.transform=`translate3d(${x}px,0,${z}px) rotateY(${ry}deg) scale(${inv})`;
+  if(s3dOn())Shelf3D.pose(s,{x,z,ry:d!==0?-sg*sideAng3(s):ry,sp:d===0?(flipped?180:0)+spin:0,sel:d===0,far:ad>win-2,refl:d===0||(ad<=REFL_NEAR&&s3dReflNear()),bh,snap:track.classList.contains("fresh")||s.el.style.transition==="none",flipped:d===0&&flipped}); // (fork) 3D shelf
   // the glare band slides with the case's angle and offset (a transform on its own layer, never a repaint); the layer is 1.2 faces wide, so % of it = faces ×83.25
   if(ANDROID)glareAndroid(s,ad,sg,x,ry);
   else if(ad<=3||!s.glareFar){s.glareFar=ad>3;s.glare.style.transform=`translateX(${((-ry/110-x/(bw*7))*83.25).toFixed(1)}%)`} // far cases keep theirs: saves ~25 transitions per move
@@ -634,7 +666,7 @@ function spinSettle(){
   const k=Math.round(spinT/360)*360;spin-=k;spinT-=k; // keep both near zero, same frame of reference
   const side=norm===90||norm===270;spinEase();if(side)sfx.flip();return side; // tells a mouse drag the flip sound already played
 }
-function applyRotation(){const s=slots[sel];if(s){s.box.style.transform=`rotateY(${(flipped?180:0)+spin}deg)`;s.el.classList.toggle("flipped",flipped)}}
+function applyRotation(){const s=slots[sel];if(s){if(s3dOn())Shelf3D.spin(s,(flipped?180:0)+spin,flipped);s.box.style.transform=`rotateY(${(flipped?180:0)+spin}deg)`;s.el.classList.toggle("flipped",flipped)}}
 let landT;
 function landSel(){
   clearTimeout(landT);if(landSel.prev&&landSel.prev.el)landSel.prev.el.classList.remove("landed");landSel.prev=slots[sel];const s=slots[sel];if(!s)return;
@@ -1425,7 +1457,7 @@ async function pcCoverOpen(g,term,batch,part,page){
   const f=document.createElement("div");f.className="bp-foot";f.textContent=`${btnWord("a")} use · ${btnWord("back")} back${batch?"":" · LB / RB: front, back, logo, spine"}`;
   const tabs=document.createElement("div");tabs.className="cp-tabs"; // (fork) Front · Back · Spine
   if(!batch)for(const [k,lab] of [["","Front"],["back","Back"],["spine","Logo"],["spinebg","Spine"]]){const b=document.createElement("button");b.type="button";b.className="cp-tab"+(k===part?" on":"");b.textContent=lab;b.addEventListener("click",()=>cpPartTo(k));tabs.append(b)}
-  card.append(t,sub,...(batch?[]:[tabs]),note,prog,grid,f);el.append(card);el.addEventListener("click",e=>{if(e.target===el){cpDone();sfx.back()}});document.body.append(el);
+  card.append(t,sub,...(batch?[]:[tabs]),note,prog,grid,f);el.append(card);el.addEventListener("click",e=>{if(e.target===el)cpBack()});document.body.append(el);
   if(batch)f.textContent=`${btnWord("a")} use · ${btnWord("back")} stop`; // (beta.9: going through every custom game's cover)
   cp={el,grid,note,prog,g,part,page,term:term||"",items:[],tiles:[],i:0,prev:mode==="details"?"browse":mode,busy:false,batch:batch||null,advance:false};if(mode==="details")closeDetails(true);mode="cover";
   requestAnimationFrame(()=>el.classList.add("on"));sfx.flip();
@@ -1434,8 +1466,8 @@ async function pcCoverOpen(g,term,batch,part,page){
   if(!cp||cp.g!==g)return;cpProg("");
   // (beta.9) Search by name works without a key too (Steam's store answers it); with no SteamGridDB key, a highlighted slot
   // after the covers says what one adds and opens its page (the picker comes back when Settings closes)
-  const items=[...(batch?[{act:"skip",icon:"→",label:"Skip this game",sub:batch.i+1<batch.list.length?"On to the next":"The last one"}]:[]),...(!batch?[{act:"search",icon:"⌕",label:"Search by name…",sub:term?`Now: ${term}`:"Another name to look up"}]:[]),{act:"own",icon:"+",label:"A picture of yours",sub:"JPG, PNG or WebP"},...(part==="spinebg"&&api.pcSpineEdit?[{act:"spineedit",icon:"✂",label:"Adjust the current picture",sub:"Zoom, move, blur"}]:[]),...(r.current?[{act:"reset",icon:"↺",label:part==="spine"?"Remove the logo":part==="spinebg"?"Use the front again":part?`Remove my ${cpName(part)}`:"Automatic cover",sub:part==="spine"?"Back to the title only":part==="spinebg"?"The spine from the front, blurred":part?"Back to the automatic one":"Go back to it"}]:[]),
-    ...(r.list||[]).map(x=>({key:x.key,thumb:x.thumb,label:x.label,sub:x.sub||""})),
+  const items=[...(batch?[{act:"skip",icon:"→",label:"Skip this game",sub:batch.i+1<batch.list.length?"On to the next":"The last one"}]:[]),...(!batch?[{act:"search",icon:"⌕",label:"Search by name…",sub:term?`Now: ${term}`:"Another name to look up"}]:[]),{act:"own",icon:"+",label:"A picture of yours",sub:"JPG, PNG or WebP"},...(part==="spinebg"&&api.pcSpineEdit?[{act:"spineedit",icon:"✂",label:"Adjust the current picture",sub:"Zoom, move, blur"}]:[]),...((part===""||part==="back")&&!batch&&api.pcPartEdit?[{act:"partedit",icon:"✂",label:"Adjust the current picture",sub:"Zoom and move"}]:[]),...(r.current?[{act:"reset",icon:"↺",label:part==="spine"?"Remove the logo":part==="spinebg"?"Use the front again":part?`Remove my ${cpName(part)}`:"Automatic cover",sub:part==="spine"?"Back to the title only":part==="spinebg"?"The spine from the front, blurred":part?"Back to the automatic one":"Go back to it"}]:[]),
+    ...(r.list||[]).map(x=>({key:x.key,thumb:x.thumb,label:x.label,sub:x.sub||"",source:x.source})),
     ...(page>0?[{act:"page",page:page-1,icon:"‹",label:`Page ${page}`,sub:"Back to the previous pictures"}]:[]),...(r.more?[{act:"page",page:page+1,icon:"›",label:`Page ${page+2}`,sub:"More from SteamGridDB"}]:[]),
     ...(!r.sgdb&&!batch&&window.Setup&&Setup.open?[{act:"sgdb",icon:"",acct:true,label:"Add SteamGridDB",sub:"Dozens more covers · free key"}]:[])];
   const L=r.list||[],n=L.filter(x=>x.source==="steamgriddb").length,ns=L.filter(x=>x.source==="steamstore"||x.source==="steam").length;
@@ -1467,27 +1499,27 @@ function cpPartStep(d){if(cp&&cp.edit){seZoom(d*.25);return}if(!cp||cp.move)retu
    (zoom: wheel / LB RB / PageUp PageDown; blur slider), A or Save makes the spine, B or Esc leaves it. Drawn the way img-tools.js draws the spine. */
 const SE={W:68,H:900,LEN:330,THICK:54};
 function seLoad(u){return new Promise(r=>{if(!u)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u})}
-async function spineEditOpen(info){
+async function spineEditOpen(info,part){part=part==="front"||part==="back"?part:"spinebg"; /* (fork) the same editor for the front and back */
   if(!cp)return;if(!info||!info.src){cp.busy=false;cp.note.textContent="Couldn't open that picture.";return}
   const [img,label,logo]=await Promise.all([seLoad(info.src),seLoad(info.label),seLoad(info.logo)]);
   if(!cp)return;if(!img){cp.busy=false;cp.note.textContent="Couldn't open that picture.";return}
-  const c=info.crop||{},e={img,label,logo,title:info.title||"",pending:!!info.pending,z:Math.max(1,Math.min(8,+c.z||1)),x:c.x==null?.5:+c.x,y:c.y==null?.5:+c.y,blur:c.blur==null?15:+c.blur,tmp:document.createElement("canvas"),raf:0};
+  const c=info.crop||{},isP=part!=="spinebg",e={part,PW:isP?600:SE.W,PH:SE.H,AH:isP?(part==="back"&&img.width/img.height>=.9?540:900):SE.H,img,label,logo:isP?null:logo,title:info.title||"",pending:!!info.pending,z:Math.max(1,Math.min(8,+c.z||1)),x:c.x==null?.5:+c.x,y:c.y==null?.5:+c.y,blur:isP?0:(c.blur==null?15:+c.blur),tmp:document.createElement("canvas"),raf:0};
   cp.edit=e;cp.busy=false;cpProg("");
   cp.grid.hidden=true;cp.note.hidden=true;[...cp.el.querySelectorAll(".cp-tabs")].forEach(t=>t.hidden=true);
   const box=document.createElement("div");box.className="se";
   const L=document.createElement("div");L.className="se-col";const R=document.createElement("div");R.className="se-col";
   const sv=document.createElement("canvas");sv.className="se-src";const sc=Math.min(420/img.width,420/img.height);sv.width=Math.round(img.width*sc);sv.height=Math.round(img.height*sc);e.sv=sv;e.sc=sc;
-  const pv=document.createElement("canvas");pv.className="se-prev";pv.width=SE.W;pv.height=SE.H;e.pv=pv;
+  const pv=document.createElement("canvas");pv.className="se-prev";pv.width=e.PW;pv.height=e.PH;if(isP)pv.style.aspectRatio="600/900";e.pv=pv;
   const mk=(txt,min,max,step,val,on)=>{const w=document.createElement("label");w.className="se-row";const s=document.createElement("span");s.textContent=txt;const i=document.createElement("input");i.type="range";i.min=min;i.max=max;i.step=step;i.value=val;i.addEventListener("input",()=>on(+i.value));w.append(s,i);return [w,i]};
   const [zr,zi]=mk("Zoom",1,8,.05,e.z,v=>{e.z=v;seDraw()}),[br,bi]=mk("Blur",0,30,1,e.blur,v=>{e.blur=v;seDraw()});e.zi=zi;e.bi=bi;
-  const hint=document.createElement("div");hint.className="se-hint";hint.textContent="Drag the box over the picture to choose which part shows on the spine. Zoom makes the part smaller.";
+  const hint=document.createElement("div");hint.className="se-hint";hint.textContent=`Drag the box over the picture to choose which part shows on the ${isP?part:"spine"}. Zoom makes the part smaller.`;
   L.append(sv,hint);
   const btns=document.createElement("div");btns.className="se-btns";
-  const save=document.createElement("button");save.type="button";save.className="se-btn on";save.textContent="Save spine";save.addEventListener("click",()=>{if(cp&&!cp.busy){cp.busy=true;spineSave()}});
-  const reset=document.createElement("button");reset.type="button";reset.className="se-btn";reset.textContent="Reset";reset.addEventListener("click",()=>{e.z=1;e.x=.5;e.y=.5;e.blur=15;zi.value=1;bi.value=15;seDraw()});
-  const back=document.createElement("button");back.type="button";back.className="se-btn";back.textContent="Cancel";back.addEventListener("click",()=>{cpDone();sfx.back()});
-  btns.append(save,reset,back);R.append(pv,zr,br,btns);box.append(L,R);cp.el.querySelector(".bp-card").insertBefore(box,cp.prog.nextSibling);e.box=box;
-  const f=cp.el.querySelector(".bp-foot");if(f){e.foot=f.textContent;f.textContent=`${btnWord("a")} save · ${btnWord("back")} cancel · arrows move · LB / RB zoom`}
+  const save=document.createElement("button");save.type="button";save.className="se-btn on";save.textContent=`Save ${isP?part:"spine"}`;save.addEventListener("click",()=>{if(cp&&!cp.busy){cp.busy=true;spineSave()}});
+  const reset=document.createElement("button");reset.type="button";reset.className="se-btn";reset.textContent="Reset";reset.addEventListener("click",()=>{e.z=1;e.x=.5;e.y=.5;e.blur=isP?0:15;zi.value=1;bi.value=e.blur;seDraw()});
+  const back=document.createElement("button");back.type="button";back.className="se-btn";back.textContent="Close";back.addEventListener("click",()=>seClose()); /* (fork) back to the pictures, not out of the picker */
+  btns.append(save,reset,back);R.append(pv,zr,...(isP?[]:[br]),btns);box.append(L,R);cp.el.querySelector(".bp-card").insertBefore(box,cp.prog.nextSibling);e.box=box;
+  const f=cp.el.querySelector(".bp-foot");if(f){e.foot=f.textContent;f.textContent=`${btnWord("a")} save · ${btnWord("back")} close · arrows move · LB / RB zoom`}
   let drag=null;
   sv.addEventListener("pointerdown",ev=>{drag={x:ev.clientX,y:ev.clientY,px:e.x,py:e.y};sv.setPointerCapture(ev.pointerId)});
   sv.addEventListener("pointermove",ev=>{if(!drag)return;const g=seGeom(e);if(!g)return;const r=sv.getBoundingClientRect(),kx=sv.width/r.width,ky=sv.height/r.height;
@@ -1498,12 +1530,13 @@ async function spineEditOpen(info){
   seDraw();
 }
 /* where the picture sits in the spine's frame (the frame is a bit bigger than the spine while blurred) */
-function seGeom(e){const a=e.img;if(!a)return null;const m=Math.round(e.blur*3),fw=SE.W+2*m,fh=SE.H+2*m,k=Math.max(fw/a.width,fh/a.height)*e.z,dw=a.width*k,dh=a.height*k;return {m,fw,fh,k,dw,dh,rx:dw-fw,ry:dh-fh}}
+function seGeom(e){const a=e.img;if(!a)return null;const PW=e.PW||SE.W,AH=e.AH||SE.H,m=e.part&&e.part!=="spinebg"?0:Math.round(e.blur*3),fw=PW+2*m,fh=AH+2*m,k=Math.max(fw/a.width,fh/a.height)*e.z,dw=a.width*k,dh=a.height*k;return {m,fw,fh,k,dw,dh,rx:dw-fw,ry:dh-fh}}
 function seNudge(dx,dy){const e=cp&&cp.edit;if(!e)return;const g=seGeom(e);e.x=Math.max(0,Math.min(1,e.x+dx*.04*(g&&g.rx>0?1:0)));e.y=Math.max(0,Math.min(1,e.y+dy*.04*(g&&g.ry>0?1:0)));seDraw()}
 function seZoom(d){const e=cp&&cp.edit;if(!e)return;e.z=Math.max(1,Math.min(8,Math.round((e.z+d)*100)/100));if(e.zi)e.zi.value=e.z;seDraw()}
 function seDraw(){const e=cp&&cp.edit;if(!e)return;if(e.raf)return;e.raf=requestAnimationFrame(()=>{e.raf=0;if(!cp||cp.edit!==e)return;seDrawNow(e)})}
 function seDrawNow(e){
-  const W=SE.W,H=SE.H,g=seGeom(e),a=e.img,pc=e.pv.getContext("2d");pc.imageSmoothingQuality="high";pc.fillStyle="#000";pc.fillRect(0,0,W,H);
+  const W=e.PW,H=e.PH,g=seGeom(e),a=e.img,pc=e.pv.getContext("2d");pc.imageSmoothingQuality="high";pc.fillStyle="#000";pc.fillRect(0,0,W,H);
+  if(e.part!=="spinebg"){pc.save();pc.beginPath();pc.rect(0,0,W,e.AH);pc.clip();pc.drawImage(a,-g.rx*e.x,-g.ry*e.y,g.dw,g.dh);pc.restore();if(e.label)pc.drawImage(e.label,0,0,W,H)}else{
   const t=e.tmp;t.width=g.fw;t.height=g.fh;const x=t.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(a,-g.rx*e.x,-g.ry*e.y,g.dw,g.dh);
   pc.save();if(e.blur)pc.filter=`blur(${e.blur}px)`;pc.drawImage(t,-g.m,-g.m);pc.restore();
   if(e.label)pc.drawImage(e.label,0,0,W,H);
@@ -1511,16 +1544,29 @@ function seDrawNow(e){
   if(e.logo){const k=Math.min(SE.LEN/e.logo.width,SE.THICK/e.logo.height,4),w=e.logo.width*k,h=e.logo.height*k;pc.shadowColor="rgba(0,0,0,.45)";pc.shadowBlur=4;pc.drawImage(e.logo,-w/2,-h/2,w,h)}
   else{const tt=String(e.title||"").replace(/\s+/g," ").trim();if(tt){let f=30;pc.font=`800 ${f}px "Segoe UI", Arial, sans-serif`;while(f>14&&pc.measureText(tt).width>SE.LEN){f--;pc.font=`800 ${f}px "Segoe UI", Arial, sans-serif`}
     let u=tt;while(u.length>3&&pc.measureText(u).width>SE.LEN)u=u.slice(0,-2).trim()+"…";pc.fillStyle="#fff";pc.textAlign="center";pc.textBaseline="middle";pc.shadowColor="rgba(0,0,0,.6)";pc.shadowBlur=5;pc.fillText(u,0,1)}}
-  pc.restore();
+  pc.restore();}
   // the whole picture, dimmed, with the spine's window lit
-  const sv=e.sv,sg=sv.getContext("2d"),s=e.sc,wx=(g.rx*e.x+g.m)/g.k,wy=(g.ry*e.y+g.m)/g.k,ww=W/g.k,wh=H/g.k;
+  const sv=e.sv,sg=sv.getContext("2d"),s=e.sc,wx=(g.rx*e.x+g.m)/g.k,wy=(g.ry*e.y+g.m)/g.k,ww=W/g.k,wh=e.AH/g.k;
   sg.clearRect(0,0,sv.width,sv.height);sg.drawImage(a,0,0,sv.width,sv.height);sg.fillStyle="rgba(0,0,0,.62)";sg.fillRect(0,0,sv.width,sv.height);
   sg.save();sg.beginPath();sg.rect(wx*s,wy*s,ww*s,wh*s);sg.clip();sg.drawImage(a,0,0,sv.width,sv.height);sg.restore();
   sg.strokeStyle="#fff";sg.lineWidth=2;sg.strokeRect(wx*s,wy*s,Math.max(2,ww*s),wh*s);
 }
-async function spineSave(){const e=cp&&cp.edit;if(!e)return;cp.busy=true;cpProg("Making the spine…",-1);
-  try{await api.pcSpineSave(cp.g.id,{z:e.z,x:e.x,y:e.y,blur:e.blur});e.pending=false;cp.changed=true;cpProg("");play_("toast");toast(`New spine for ${cp.g.title}`);cpDone()}
+async function spineSave(){const e=cp&&cp.edit;if(!e)return;cp.busy=true;const P=e.part,what=P==="spinebg"?"spine":P;cpProg(`Making the ${what}…`,-1);
+  try{if(P==="spinebg")await api.pcSpineSave(cp.g.id,{z:e.z,x:e.x,y:e.y,blur:e.blur});else await api.pcPartSave(cp.g.id,P,{z:e.z,x:e.x,y:e.y,blur:0});
+    e.pending=false;cp.changed=true;cpProg("");play_("toast");toast(`New ${what} for ${cp.g.title}`);seClose(true)} // (fork) back to the pictures, the picker stays open
   catch(err){if(cp){cp.busy=false;cpProg("");cp.note.hidden=false;cp.note.textContent=String(err&&err.message||err)}play_("error")}}
+/* (fork) leave the crop editor and show the pictures again (the picker itself stays open); saved: the edit was just saved */
+function seClose(saved){const c=cp;if(!c||!c.edit||(c.busy&&!saved))return;const e=c.edit;
+  if(e.raf){cancelAnimationFrame(e.raf);e.raf=0}
+  if(e.pending){try{const r=e.part==="spinebg"?(api.pcSpineCancel&&api.pcSpineCancel(c.g.id)):(api.pcPartCancel&&api.pcPartCancel(c.g.id,e.part));if(r&&r.catch)r.catch(()=>{})}catch{}}
+  if(e.box)e.box.remove();c.edit=null;c.busy=false;
+  c.grid.hidden=false;c.note.hidden=false;[...c.el.querySelectorAll(".cp-tabs")].forEach(t=>t.hidden=false);
+  const f=c.el.querySelector(".bp-foot");if(f&&e.foot)f.textContent=e.foot;
+  if(saved){const it=c.items[c.i],tl=c.tiles[c.i];if(tl&&it&&it.key){tl.classList.add("done");const sp=tl.querySelector("span");if(sp)sp.textContent="✓ Applied"}c.note.textContent="Done. Pick another, switch between Front / Back / Logo / Spine above, or close with Esc: the case is updated when you close this window."}
+  else sfx.back();
+  cpRender()}
+/* (fork) B / Esc: out of the crop editor first, then out of the picker */
+function cpBack(){if(cp&&cp.edit){seClose();return}cpDone();sfx.back()}
 /* (fork) Move: a game you added by hand goes to another platform's shelf (the same choice as Settings → Custom games → the game → Platform) */
 const isMovable=g=>!!g&&((g.kind==="rom"&&g.custom)||(g.kind==="steam"&&g.source==="custom"));
 function moveEntry(g){const L=(cfgInfo&&cfgInfo.config.pc&&cfgInfo.config.pc.custom)||[],ex=String(g.exe||"").toLowerCase();
@@ -1565,6 +1611,10 @@ async function cpChoose(){if(!cp||cp.busy)return;const it=cp.items[cp.i],g=cp.g,
     if(it.act==="spineedit"){const r=await api.pcSpineEdit(g.id);cp.busy=false;cpProg("");spineEditOpen(r);return}
     if(it.act==="own"&&P==="spinebg"&&api.pcSpineStageOwn){const r=await api.pcSpineStageOwn(g.id);cp.busy=false;if(r&&r.ok)spineEditOpen(r);return}
     if(P==="spinebg"&&it.key&&it.key!=="current"&&api.pcSpineStage&&it.act!=="reset"&&it.act!=="own"&&it.act!=="page"&&it.act!=="search"&&it.act!=="sgdb"&&it.act!=="skip"){cpProg("Downloading the spine picture…",-1);const r=await api.pcSpineStage(g.id,it.key);cp.busy=false;cpProg("");spineEditOpen(r);return}
+    /* (fork) front and back: the picture is staged and opens in the crop editor (a console's whole box is used as it is) */
+    if(it.act==="partedit"){const r=await api.pcPartEdit(g.id,P||"front");cp.busy=false;cpProg("");spineEditOpen(r,P||"front");return}
+    if(it.act==="own"&&(P===""||P==="back")&&!B&&api.pcPartStageOwn){const r=await api.pcPartStageOwn(g.id,P||"front");cp.busy=false;if(r&&r.ok)spineEditOpen(r,P||"front");return}
+    if((P===""||P==="back")&&!B&&api.pcPartStage&&!it.act&&it.key&&it.key!=="current"&&it.source!=="console"){cpProg("Downloading the picture…",-1);const r=await api.pcPartStage(g.id,it.key,P||"front");cp.busy=false;cpProg("");spineEditOpen(r,P||"front");return}
     if(it.act==="moveto"){cp.busy=false;cp.changed=false;await moveApply(g,it.to,it.label);return}
     if(it.act==="skip"){next();cpDone();play_("tick",{dir:1});return}
     if(it.act==="own"){const r=await api.pcCoverOwn(g.id,P);if(r&&r.ok){if(B){B.done++;next();cp.changed=true;cpDone();play_("toast")}else cpApplied(null,`New ${cpName(P)} for ${g.title}`)}else if(cp)cp.busy=false;return}
@@ -1634,12 +1684,12 @@ async function pcCoverAuto(){if(!api.pcCoverMissing||cp||bp)return {n:0};const L
     try{await api.pcCoverUse(x.id,best.key);done.push(x.id)}catch{}}
   coverUndo=done;play_("toast");toast(done.length?`New covers for ${done.length} of ${L.length} game${L.length===1?"":"s"}. Don't like them? Settings → Custom games → Undo`:"SteamGridDB had no covers for these games");return {n:done.length,of:L.length}}
 async function pcCoverUndo(){const L=coverUndo;coverUndo=[];for(const id of L){try{await api.pcCoverReset(id)}catch{}}if(L.length){play_("toast");toast(`${L.length} cover${L.length===1?"":"s"} put back`)}return L.length}
-function cpDone(){if(!cp)return;const c=cp;cp=null;if(c.edit&&c.edit.pending&&api.pcSpineCancel)api.pcSpineCancel(c.g.id).catch(()=>{}); /* (fork) a picture staged for the spine but never saved is dropped */mode=c.prev;if(c.changed&&!c.batch&&!c.gallery)pendingRefresh=true; /* (fork) something was applied while it was open: the shelf is rebuilt once it is closed */c.el.classList.remove("on");setTimeout(()=>c.el.remove(),260)
+function cpDone(){if(!cp)return;const c=cp;cp=null;if(c.edit&&c.edit.pending){try{const r=c.edit.part==="spinebg"?(api.pcSpineCancel&&api.pcSpineCancel(c.g.id)):(api.pcPartCancel&&api.pcPartCancel(c.g.id,c.edit.part));if(r&&r.catch)r.catch(()=>{})}catch{}} /* (fork) a picture staged for the spine but never saved is dropped */mode=c.prev;if(c.changed&&!c.batch&&!c.gallery)pendingRefresh=true; /* (fork) something was applied while it was open: the shelf is rebuilt once it is closed */c.el.classList.remove("on");setTimeout(()=>c.el.remove(),260)
   if(c.gallery)galleryBack=false;else if(galleryBack&&!c.batch){galleryBack=false;setTimeout(()=>pcGallery(),c.changed?1500:350)} // (the gallery again, with the new cover once the shelf has it)
   if(c.batch){const b=c.batch;if(c.advance){b.i++;setTimeout(()=>cpBatchOpen(b),320)}else if(b.done)toast(`New covers for ${b.done} game${b.done===1?"":"s"}`)}} // (beta.9: B stops a batch)
 function cpKey(k){if(k==="ArrowLeft")cpMove(-1,0);else if(k==="ArrowRight")cpMove(1,0);else if(k==="ArrowUp")cpMove(0,-1);else if(k==="ArrowDown")cpMove(0,1);
   else if(k==="PageUp"||k==="[")cpPartStep(-1);else if(k==="PageDown"||k==="]")cpPartStep(1);
-  else if(k==="Enter"||k===" ")cpChoose();else if(k==="Escape"||k==="Backspace"){cpDone();sfx.back()}else return false;return true}
+  else if(k==="Enter"||k===" ")cpChoose();else if(k==="Escape"||k==="Backspace"){cpBack()}else return false;return true}
 function bpKey(k){if(k==="ArrowUp")bpMove(-1);else if(k==="ArrowDown")bpMove(1);else if(k==="Enter"||k===" ")bpChoose();else if(k==="Escape"||k==="Backspace")bpDone(null);else return false;return true}
 /* ---------- launching ---------- */
 let launchTimer,runningKind=null;
@@ -2301,7 +2351,7 @@ api.onExited(async info=>{uiCrumb("Back from the game");if(window.Sound&&Sound.n
 function back(){
   if(mode==="sort"){closeSort();return}
   if(mode==="build"){bpDone("");return}
-  if(mode==="cover"){cpDone();sfx.back();return}
+  if(mode==="cover"){cpBack();return}
   if(mode==="achv"){closeAchievements();return}
   if(mode==="boot"){endBoot(true);return}
   if(mode==="customize"){if(!czClosePick())closeCustomize();return}
@@ -2610,6 +2660,8 @@ const QM_BGS=[["blur","Soft blur"],["art","Game artwork"]]; // (1.76: no longer 
 const QM_BOOTS=[["chime","Chime"],["crystal","Crystal"],["pulse","Pulse"],["horizon","Horizon"],["keys","Keys"]];
 const QM_INTROS=[["ripple","Ripple"],["fade","Fade"],["off","Off"]];
 const QS_I={
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  rescan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>',
   heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
   info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>',
   image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
@@ -2649,7 +2701,31 @@ function raPrefetch(g){if(!RA.on||!g||g.kind!=="rom")return;let s=null;try{s=she
 function qsThemeNow(){const t=qsUi().theme;return THEMES[t]?t:themeId()}
 function qsSwatch(id){try{const g=curGame()||{hue:220};return THEMES[id].tint(shelfHue(g),g,shelfPos())}catch{return "linear-gradient(135deg,#222,#555)"}}
 // the rows; `lines` opens in place into lines of chips
-function qsRows(){const ui=qsUi(),r=qsAch(),g=qsGame(),out=[];
+/* (fork) Edit this menu: the player picks which rows (and which of the game's buttons) the quick menu shows. Saved as ui.qmHide, a list of ids:
+   a row's own id (find, vol, cust, cz3d, sort, hid, ach, mus, upd, set, pow, studio) or "a-" + a button (fav, det, art, move, hide) */
+const QM_EDIT_ACTS=[["fav","Favorite button"],["det","Details button"],["art","Box art button"],["move","Move button"],["rename","Rename button"],["hide","Hide button"]];
+const QM_EDIT_SKIP=["acts","qedit","epdl","artrun"];
+const qmHidden=()=>{const u=qsUi();return new Set(Array.isArray(u.qmHide)?u.qmHide:[])};
+function qsRows(){const hid=qmHidden(),all=qsRowsAll(),out=[];
+  for(const r of all){
+    if(r.sep){out.push(r);continue}
+    if(r.id==="acts"){if(QM_EDIT_ACTS.every(([k])=>hid.has("a-"+k)))continue;out.push(r);continue}
+    if(!QM_EDIT_SKIP.includes(r.id)&&hid.has(r.id))continue;
+    out.push(r)}
+  // no divider at the top, at the bottom or twice in a row
+  const tidy=[];for(const r of out){if(r.sep&&(!tidy.length||tidy[tidy.length-1].sep))continue;tidy.push(r)}
+  while(tidy.length&&tidy[tidy.length-1].sep)tidy.pop();
+  const edit={id:"qedit",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',lbl:"Edit this menu",
+    val:()=>{const n=qmHidden().size;return n?`${n} hidden`:"Choose what shows"},
+    lines:()=>{const h=qmHidden();return [
+      {k:"note",note:"Choose what you want to see in this menu. Hidden items can come back here at any time."},
+      ...qsRowsAll().filter(r=>r.id&&!QM_EDIT_SKIP.includes(r.id)).map(r=>({k:"qmv:"+r.id,l:r.lbl,opts:[["1","Show"],["0","Hide"]],cur:h.has(r.id)?"0":"1"})),
+      ...QM_EDIT_ACTS.map(([k,l])=>({k:"qmv:a-"+k,l,opts:[["1","Show"],["0","Hide"]],cur:h.has("a-"+k)?"0":"1"})),
+      {k:"qmreset",opts:[["1","Show everything again"]],big:1}]}};
+  const at=tidy.findIndex(r=>r.id==="upd"||r.id==="set"||r.id==="pow");
+  if(at<0)tidy.push(edit);else tidy.splice(at,0,edit);
+  return tidy}
+function qsRowsAll(){const ui=qsUi(),r=qsAch(),g=qsGame(),out=[];
   if(g)out.push({id:"acts"});
   /* (beta.12) Find a game (find.js): search every shelf by title; the first row on every platform */
   if(window.BS_FIND)out.push({id:"find",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',lbl:"Find a game",val:()=>"Search every shelf",go:1});
@@ -2666,6 +2742,8 @@ function qsRows(){const ui=qsUi(),r=qsAch(),g=qsGame(),out=[];
   out.push({id:"sort",icon:QS_I.sort,lbl:"Sort & filter",val:()=>qsName(SORTS,sortBy)+(filterBy!=="all"?" · "+filterName(filterBy):""),lines:()=>[{k:"sort",l:"Sort by",opts:SORTS,cur:sortBy},{k:"filter",l:"Show",opts:filterList(),cur:filterBy}]});
   /* (fork) every game and tile you hid, in one list (Settings → Box art & manuals → Hidden games & tiles), each with Unhide */
   out.push({id:"hid",icon:QS_I.hide,lbl:"Hidden games",val:()=>{let n=0;try{n=hiddenList().length}catch{}return n?`${n} hidden`:"Nothing hidden"},go:1});
+  /* (fork) Rescan: look for new games now, the same read Settings does when it closes */
+  out.push({id:"rescan",icon:QS_I.rescan,lbl:"Rescan library",val:()=>"Look for new games",go:1});
   out.push({id:"ach",icon:QS_I.trophy,lbl:"Trophies",val:()=>!RA.on?"Not connected":r&&r.total?`${r.earned} / ${r.total}`+(RA.profile?` · ${RA.profile.points.toLocaleString()} pts`:""):RA.profile?`${RA.profile.points.toLocaleString()} points`:"",
     lines:()=>!RA.on?[{k:"note",note:"Sign in once and (T)rustyShelf tracks every unlock."},{k:"go",opts:[["rasetup","Connect RetroAchievements ›"]],big:1}]:[{k:"achinfo",info:1},...(r&&r.total?[{k:"go",opts:[["achg","See this game's achievements ›"]],big:1}]:[])]});
   out.push({id:"mus",icon:QS_I.museum,lbl:"Museum",val:()=>"Walk your collection",go:1});
@@ -2687,7 +2765,7 @@ function qsAndroidOrder(out,ui){const by=id=>out.find(x=>x.id===id),cust=by("cus
   if(cust){const all=cust.lines;cust.lines=()=>all().filter(l=>!/^(snd|song|music|mvol|boot)$/.test(l.k));cust.val=()=>qsName(QM_THEMES,qsThemeNow());
     out.push({id:"snds",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>',lbl:"Sounds",val:()=>qsSndNow(ui)==="off"?"Sounds off":qsName(QM_SOUNDS,qsSndNow(ui))+" · Music: "+qsName(QM_MUSIC,mmPick()),lines:()=>all().filter(l=>/^(snd|song|music|mvol|boot)$/.test(l.k))})}
   if(cz)cz.lbl="Assets";
-  const order=["find","mus","studio","ach",null,"cust","cz3d","snds","vol","sort","hid"],rows=[...acts];
+  const order=["find","mus","studio","ach",null,"cust","cz3d","snds","vol","sort","hid","rescan"],rows=[...acts];
   for(const id of order){if(id===null){rows.push({sep:1});continue}const x=by(id);if(x)rows.push(x)}
   out.length=0;out.push(...rows)}
 function qsRenderGame(){const box=qsEl.querySelector(".qm-game"),g=qsGame();box.hidden=!g;if(!g){box.innerHTML="";return}
@@ -2697,8 +2775,8 @@ function qsRenderGame(){const box=qsEl.querySelector(".qm-game"),g=qsGame();box.
 function qsRender(){const L=qsEl.querySelector(".qm-list");[...L.children].forEach(e=>{if(!e.classList.contains("qm-hl"))e.remove()});qm.rows=[];qsRenderGame();const g=qsGame();
   qsRows().forEach(r=>{
     if(r.sep){L.appendChild(Object.assign(document.createElement("div"),{className:"qm-sep"}));return}
-    if(r.id==="acts"){const a=document.createElement("div");a.className="qm-acts";const fav=isFav(g),canArt=(g.kind==="rom"&&!!(api.artStudio||api.chooseArt))||(g.kind==="steam"&&!!api.pcCoverOptions); /* (beta.10) Steam and custom games too: their cover picker */
-      [["fav",fav?"Favorited":"Favorite",QS_I.heart],["det","Details",QS_I.info],...(canArt?[["art","Box art",QS_I.image]]:[]),...(isMovable(g)?[["move","Move",QS_I.sort]]:[]),["hide","Hide",QS_I.hide]].forEach(([k,l,ic],i)=>{
+    if(r.id==="acts"){const a=document.createElement("div");a.className="qm-acts";const fav=isFav(g),canRen=!!api.renameGame&&(g.kind==="rom"||g.kind==="steam"),canArt=(g.kind==="rom"&&!!(api.artStudio||api.chooseArt))||(g.kind==="steam"&&!!api.pcCoverOptions); /* (beta.10) Steam and custom games too: their cover picker */
+      [["fav",fav?"Favorited":"Favorite",QS_I.heart],["det","Details",QS_I.info],...(canArt?[["art","Box art",QS_I.image]]:[]),...(isMovable(g)?[["move","Move",QS_I.sort]]:[]),...(canRen?[["rename","Rename",QS_I.pen]]:[]),["hide","Hide",QS_I.hide]].filter(x=>!qmHidden().has("a-"+x[0])).forEach(([k,l,ic],i)=>{
         const b=document.createElement("button");b.type="button";b.className="qm-act"+(k==="fav"&&fav?" faved":"");b.dataset.k=k;b.innerHTML=ic+`<span>${qsEsc(l)}</span>`;
         b.addEventListener("pointerenter",()=>{if(qm.sub!=null)return;qm.r=0;qm.ac=i;qsPaint()});b.addEventListener("click",()=>{setInput("pointer");if(qm.sub!=null)qsCollapse(true);qm.r=0;qm.ac=i;qsPaint();qsAct(k)});a.appendChild(b)});
       L.appendChild(a);qm.rows.push({r,el:a});return}
@@ -2810,6 +2888,7 @@ function qsPick(){const x=qm.rows[qm.r];if(!x)return;const r=x.r;
   if(r.id==="acts"){const b=x.el.children[qm.ac];if(b)qsAct(b.dataset.k);return}
   if(r.id==="vol"){const v=curVol();setVol(v>0?0:(volPrev||.7));if(curVol()>0)play_("tick",{dir:1});qsSoft();return}
   if(r.id==="set"){qmClose(true);play_("open");Setup.open();return}
+  if(r.id==="rescan"){qsRescan();return}
   if(r.id==="hid"){qmClose(true);play_("open");Setup.open({page:"hidden"});return} /* (fork) the list of hidden games */
   if(r.id==="mus"){qmClose(true);openMuseum();return}
   if(r.id==="find"){qmClose(true);if(window.BS_FIND)BS_FIND.open();return} /* (beta.12) Find a game */
@@ -2822,6 +2901,9 @@ function qsPick(){const x=qm.rows[qm.r];if(!x)return;const r=x.r;
   for(let i=0;i<x.lines.length;i++){const c=x.lines[i].findIndex(b=>b.classList.contains("cur"));if(c>=0){qm.sr=i;qm.sc=c;break}}
   if(r.id==="ach"||r.id==="pow"){qm.sr=0;qm.sc=0}
   play_("tick",{dir:1});qsPaint();qsPreview()}
+/* (fork) Rescan from the quick menu: forget the kept scan, read every games folder again and say what turned up */
+async function qsRescan(){qmClose(true);play_("open");const tot=()=>allShelves.reduce((a,sh)=>a+((sh.games||[]).length),0),n0=tot();toast("Looking for games…");
+  try{if(api.forgetScan)await api.forgetScan();await refresh(true);const n=tot()-n0;toast(n>0?`Found ${n} new game${n===1?"":"s"}`:"No new games found")}catch(e){toast("Couldn't scan: "+String(e&&e.message||e))}}
 function qsCollapse(quiet){if(qm.sub==null)return;qsHoldStop();qsUnpreview();const x=qm.rows[qm.sub];if(x&&x.sub)x.sub.style.height="0px";qm.r=qm.sub;qm.sub=null;if(!quiet)play_("tick",{dir:-1});qsPaint()}
 // Theme and Background preview on the whole screen as you move over them; anything else puts the saved look back.
 // (1.81) A theme step only recolours the backdrop's tint at once; the whole theme (body class, ThemeFx, backdrop) follows
@@ -2838,6 +2920,8 @@ function qsChoose(){const f=qsFocusEl();if(!f)return;const k=f.dataset.k,v=f.dat
   if(f.dataset.hold){qsHoldStart(f);return}
   if(k==="artrun"){artCmd(v);return} // (beta.10) the background box art run
   if(k==="epdl"){EPDL.cmd(v);return} // ((T)rustyShelf) the Epic downloads
+  if(k&&k.startsWith("qmv:")){const id=k.slice(4),set=new Set(Array.isArray(ui.qmHide)?ui.qmHide:[]);if(v==="0")set.add(id);else set.delete(id);ui.qmHide=[...set];play_("tick",{dir:1});qmSave();qsSoft();return} // (fork) Edit this menu
+  if(k==="qmreset"){ui.qmHide=[];play_("open");qmSave();qsSoft();return}
   if(k==="go"){qmClose(true);play_("open");if(v==="achg")openAchievements();else if(v==="rasetup")Setup.open({page:"ra"});return}
   if(k==="pow"){qmClose(true);if(v==="quit")api.quit("quick menu: Power → Exit");else if(api.power)api.power(v);return} // Windows: sleep (restart / shut down are held); Android: its own options
   if(k==="song"){if(window.Sound&&Sound.nextSong){Sound.nextSong("shelf");play_("tick",{dir:1})}qsSoft();return}
@@ -2855,6 +2939,7 @@ function qsAct(k){const g=qsGame();if(!g)return;
   if(k==="det"){qmClose(true);openDetails();return}
   if(k==="hide"){qmClose(true);hideGame(g);return}
   if(k==="move"){qmClose(true);moveOpen(g);return}
+  if(k==="rename"){qmClose(true);const s=g._sh||shelfFor(g),ref=g.kind==="rom"?{systemId:s.id,file:g.file}:{id:g.id};play_("panel");Setup.open({page:"rename",ref,title:g.title,fileTitle:g.fileTitle||""});return} /* (fork) the same as Details → Rename */
   if(k==="art"){qmClose(true);if(g.kind==="steam"&&api.pcCoverOptions)pcCoverOpen(g);else if(api.artStudio&&g.kind==="rom"&&g.file)artStudioFor(g);else qsChooseArt(g)}} /* (beta.10: a PC game: its cover picker, to choose a front) */ /* Box art: straight to this game in the Art Studio picker (My picture… is there for a file of your own) */
 // Box art: pick an image for this game's front cover (the old one is kept in a "replaced" folder beside the art)
 // One game's Art Studio. The Android build brings its own handheld-sized studio (web-extras/android-studio.js: a row per
@@ -4242,7 +4327,7 @@ function pollBody(t){
     if(!ANDROID)edge(gp,16,()=>{if((mode==="browse"||mode==="details")&&api.openShelfMenu&&cfgInfo&&cfgInfo.config.ui.homeMenu!==false)shelfHome()});
     if(mode==="cover"){
       if(h&&!prevBtn.h){setInput("pad");cpMove(h,0)}if(v&&!prevBtn.v){setInput("pad");cpMove(0,v)}prevBtn.v=!!v;prevBtn.h=!!h;
-      edge(gp,0,()=>cpChoose());edge(gp,1,()=>{cpDone();sfx.back()});edge(gp,4,()=>cpPartStep(-1));edge(gp,5,()=>cpPartStep(1));return;
+      edge(gp,0,()=>cpChoose());edge(gp,1,()=>cpBack());edge(gp,4,()=>cpPartStep(-1));edge(gp,5,()=>cpPartStep(1));return;
     }
     if(mode==="build"){
       if(v&&!prevBtn.v){setInput("pad");bpMove(v)}prevBtn.v=!!v;prevBtn.h=!!h;

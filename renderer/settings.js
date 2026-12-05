@@ -290,6 +290,8 @@ function build(){
       {keys:"random surprise shuffle hide remove case tile",get:()=>gp("ui.surpriseMe")==="off"?"off":gp("ui.shuffleAll")===false?"shelf":"all",set:v=>{if(v==="off")sp("ui.surpriseMe","off");else{sp("ui.surpriseMe","on");sp("ui.shuffleAll",v==="all")}},live:()=>shelf("reshelf")}),
     // (beta.11) the "Open Dolphin" (etc.) case at the front of each console's shelf can go too
     T("Emulator case","ui.emuCase",true,"The Open Dolphin (or other emulator) case at the front of each console's shelf, which starts the emulator on its own. Off takes it away.",{keys:"emulator case tile open dolphin hide remove shelf",live:()=>shelf("reshelf")}),
+    T("3D shelf (experimental)","ui.shelf3d",false,"Draws the PS1, PS2, Wii, PSP, SNES, N64, GBA, Switch, Switch 2 and PS3 shelves from 3D case models instead of flat boxes. Off is the normal shelf. If it ever looks wrong or runs badly, turn it off.",{keys:"3d models glb experimental ps1 psx ps2 wii psp umd snes switch sw2 shelf boxes",live:()=>shelf("reshelf")}),
+    T("3D shelf: reflections of the neighbouring cases","ui.shelf3dRefl",true,"Each case beside the selected one reflects in the floor of the 3D shelf; they are the costly part of it. Off keeps only the selected case's reflection and runs lighter, which helps on a weak device. Only affects the 3D shelf.",{keys:"3d shelf reflection reflections floor mirror performance lag slow neighbours",live:()=>shelf("reshelf")}),
     T("Attract mode","ui.attract",true,"After a few idle minutes the shelf drifts through your boxes on its own, with the HUD faded, like a store display.",{keys:"idle screensaver demo"}),
     C("Attract mode starts after","ui.attractMinutes",[[2,"2 min"],[3,"3 min"],[5,"5 min"],[10,"10 min"],[20,"20 min"]],3,"How long without input before the tour begins.",{keys:"idle",live:v=>applyUi({attractMinutes:v})}),
     C("Dim the screen after","ui.dimMinutes",[[0,"Never"],[10,"10 min"],[20,"20 min"],[30,"30 min"]],0,"Fades the screen to black after a long idle spell, to protect OLED TVs. Any button wakes it.",{keys:"oled burn in screensaver blank sleep",live:v=>applyUi({dimMinutes:v})}),
@@ -2539,11 +2541,12 @@ function ensureDom(){if(root)return;
   root.innerHTML=`<div class="bss-stage"><div class="bss-mus"><i></i><b class="bss-mtv"><s></s><u></u></b></div><div class="bss-bg"></div><div class="bss-root"><aside class="bss-side"></aside>
     <main class="bss-page"><div class="bss-crumb"></div><h1 class="bss-title"></h1><p class="bss-lead"></p><div class="bss-scroll"><div class="bss-list"></div></div><div class="bsa"></div><div class="bsa-job"><i class="sp"></i><span class="t"></span><span class="x">Stop</span><b class="bar"><i></i></b></div></main>
     <aside class="bss-info"><div class="bss-card"><h3></h3><p></p><div class="bss-istat"></div><div class="bss-more"></div><div class="bss-meta"></div></div></aside>
-    <div class="bss-osk"></div><div class="bss-hints"><nav class="bss-pill"></nav></div></div><div class="bss-toast"></div></div>`;
+    <div class="bss-osk"></div><div class="bss-hints"><nav class="bss-pill"></nav></div></div><button class="bss-x" type="button" aria-label="Close settings" title="Close settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bss-toast"></div></div>`;
   (document.getElementById("app")||document.body).appendChild(root);
   const q=s=>root.querySelector(s);
   E={stage:q(".bss-stage"),mus:q(".bss-mus"),root:q(".bss-root"),side:q(".bss-side"),crumb:q(".bss-crumb"),title:q(".bss-title"),lead:q(".bss-lead"),scroll:q(".bss-scroll"),list:q(".bss-list"),info:q(".bss-info"),ih:q(".bss-card h3"),ip:q(".bss-card p"),is:q(".bss-istat"),im:q(".bss-more"),it:q(".bss-meta"),osk:q(".bss-osk"),hints:q(".bss-pill"),toast:q(".bss-toast"),hl:null,bsa:q(".bsa"),job:q(".bsa-job")};
   E.job.onclick=()=>cancelJob(E.job._id);
+  { const x=q(".bss-x"); if(x) x.addEventListener("click",()=>{ if(isOpen&&!closing) close(); }); } // (fork) the X: out of Settings to the shelf in one go
   if(api.onArtCand)try{api.onArtCand(onCand)}catch{}
   if(api.onArtJob)try{api.onArtJob(onJob)}catch{}
   if(api.onManualCand)try{api.onManualCand(onManCand)}catch{}if(api.onManualJob)try{api.onManualJob(onManJob)}catch{}

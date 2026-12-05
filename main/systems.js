@@ -90,7 +90,7 @@ const CONSOLES = [
     // Eglantine is an Eden fork (same -f / -g). Games are mostly unpacked folders (exefs\main + romfs, often as base\ and
     // updates\<version>\): main\nx2.js finds them, names them and picks the newest update to boot. .nsp / .xci / .nup
     // (the newer builds' packed format) work too. Play asks which build to use (people keep several forks).
-    extensions: ['nsp', 'xci', 'nup'], deep: true, hint: 'unpacked game folders (exefs + romfs), or .nsp / .xci / .nup',
+    extensions: ['nsp', 'xci', 'nup', 'nx'], deep: true, hint: 'unpacked game folders (exefs + romfs), or .nsp / .xci / .nup / .nx', // (fork) .nx too
     gameArgs: '-f -g "{rom}"',
     emulatorArgs: '',
     coverSeconds: 10

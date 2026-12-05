@@ -84,7 +84,8 @@ details.adv summary{cursor:pointer;font-size:13px;color:var(--ink-dim)}
 .f-right .spine-img{transform:scaleX(-1)}
 .info{top:calc(42% + var(--bh)/2 + 8vh)}
 /* Selected box: rim light drawn inside the face (outer shadows get clipped on big 3D boxes); glow comes from the halo behind it */
-.slot.sel .f-front,.slot.sel .f-back{box-shadow:inset 0 0 calc(22px*var(--os,1)) calc(-4px*var(--os,1)) var(--glow)!important}
+/* (fork) the soft inner glow took the cover art's colour (--glow) and tinted the case's frame with it: off, so the frame keeps its own colour */
+.slot.sel .f-front,.slot.sel .f-back{box-shadow:none!important}
 /* no hard white rim line (the 3D case in Inspect has none, so it popped on and off): the lift, halo and soft inner
    glow show the selection. The glow fades away as Inspect picks the case up and back once it's set down again */
 .slot.sel.lift .f-front,.slot.sel.lift .f-back{box-shadow:inset 0 0 0 0 transparent!important}
@@ -107,7 +108,10 @@ details.adv summary{cursor:pointer;font-size:13px;color:var(--ink-dim)}
 .info{will-change:transform,opacity}
 
 /* ---- depth: floor reflections, shaded spines and edges ---- */
-body.fx .slot.sel .f-front{-webkit-box-reflect:below 3px linear-gradient(transparent 58%,rgba(255,255,255,.3))}
+/* (fork) the selected case reflects in full, the ones next to it (.rfl, see REFL_NEAR in app.js) with a short faint one, the rest not at all:
+   the reflection of every case at once made the shelf heavy. Front or back, whichever is turned to you */
+body.fx .slot.rfl .f-front,body.fx .slot.rfl .f-back,body.fx .slot.rfl .f-left,body.fx .slot.rfl .f-right{-webkit-box-reflect:below 3px linear-gradient(transparent 72%,rgba(255,255,255,.14))}
+body.fx .slot.sel .f-front,body.fx .slot.sel .f-back,body.fx .slot.sel .f-left,body.fx .slot.sel .f-right{-webkit-box-reflect:below 3px linear-gradient(transparent 58%,rgba(255,255,255,.3))}
 .f-left::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.06) 45%,rgba(0,0,0,.25))}
 .f-right.spine2{box-sizing:border-box /* (fork) its border padding sat on top of height:100%, so the right-hand side ran 2×edge below the case on every shelf but PC */;background:var(--open-side,var(--spine-bg))!important;padding-top:var(--edge);padding-bottom:var(--edge);display:flex;flex-direction:column;align-items:center;overflow:hidden}
 .f-right.spine2::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.06) 55%,rgba(0,0,0,.35));z-index:3}
@@ -942,3 +946,24 @@ body.pad-input #setup.wz-win .wz-key{display:none}
 #setup.wz-win .wz-g svg{display:block;width:26px;height:26px}
 #setup.wz-win .wz-kc{display:inline-grid;place-items:center;flex:none;min-width:28px;height:26px;padding:0 8px;border-radius:7px;border:1.5px solid rgba(255,255,255,.55);font-size:12.5px;font-weight:600;line-height:1;color:#fff}
 
+
+/* (fork) PS3: the case is taller than its sheet (--gap, a fraction of the box's height): clear plastic above the art, front and back */
+.slot .f-front,.slot .f-back{padding-top:calc(var(--edge) + var(--bh)*var(--gap,0))}
+/* (fork) N64 and GBA: a spine on both sides, as the real boxes have */
+.slot.twin .f-right.spine2{background:var(--spine-bg)!important}
+.slot.twin .f-right.spine2>.spine-band{display:grid}
+.slot.twin .f-right.spine2>.spine-title{display:block}
+.slot.twin .f-right.spine2::before{display:none}
+
+/* (fork) PS3: the spine's printed sheet is as tall as the front and back sheets, never taller: the clear plastic above them (--gap) is clear on the spine too */
+.slot .f-left,.slot .f-right.spine2{padding-top:calc(var(--edge) + var(--bh)*var(--gap,0))}
+.slot .f-left .spine-img,.slot .f-right .spine-img{top:calc(var(--edge) + var(--bh)*var(--gap,0));height:calc(100% - var(--edge)*2 - var(--bh)*var(--gap,0))}
+
+/* (fork) PS3: rounder top corners (--rct), and the Blu-ray mark, faint white, centred on the clear bar above the sheet (front) */
+.slot .f-front{border-top-right-radius:var(--rct,var(--rc));border-top-left-radius:calc(var(--rct,var(--rc))*.5)}
+.slot .f-back{border-top-left-radius:var(--rct,var(--rc));border-top-right-radius:calc(var(--rct,var(--rc))*.5)}
+.bd-logo{position:absolute;left:0;right:0;top:0;height:calc(var(--edge) + var(--bh)*var(--gap,0));z-index:1;pointer-events:none;opacity:.45;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 72'><g fill='none' stroke='white' stroke-width='6' stroke-linecap='round'><path d='M30 8 V30'/><path d='M30 22 C34 14 60 12 72 18 C82 23 70 32 54 33 C44 34 36 32 30 30'/><path d='M24 38 C44 52 76 50 96 30'/></g><text x='60' y='67' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-style='italic' font-size='13' fill='white'>Blu-ray Disc</text></svg>") center/auto 66% no-repeat}
+
+/* (fork) the experimental 3D shelf: one canvas behind the page's own cases, which stay put but invisible (they still take clicks, drags and the keyboard) */
+.s3d-gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#track.s3d .slot .box{opacity:0}

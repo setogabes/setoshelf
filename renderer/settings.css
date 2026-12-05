@@ -613,3 +613,9 @@ body.bss-reduce .bsa-card.dk.sel .im.disc img{animation:none}
 .bsa-now.on{display:flex}
 .bsa-now .im{position:relative;width:62px;height:88px;border-radius:5px;overflow:hidden;background:#0b0d16;box-shadow:0 0 0 1px rgba(255,255,255,.18);opacity:.8}
 .bsa-now .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* (fork) the X in the corner: closes Settings and goes back to the shelf at once */
+.bss-x{position:absolute;top:34px;right:40px;z-index:7;width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:#eef0f6;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .2s,transform .2s}
+.bss-x svg{width:20px;height:20px}
+.bss-x:hover{background:rgba(255,255,255,.2);transform:scale(1.06)}
+.bss-x:active{transform:scale(.96)}

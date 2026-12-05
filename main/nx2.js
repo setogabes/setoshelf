@@ -86,7 +86,10 @@ function title(file) {
 }
 // a packed game (.nsp / .xci / .nup): its id from the name when there is one, a known title, else the tidied name
 function fileInfo(file) {
-  const base = path.basename(String(file)).replace(/\.[^.]+$/, ''), id = idInName(base);
+  let base = path.basename(String(file)).replace(/\.[^.]+$/, '');
+  // (fork) "Game + Update 1.8.0 + DLC.nx": the game's name is what comes before the first "+ Update" / "+ DLC"
+  { const b = base.replace(/\s*\+\s*(update|upd|dlc|patch)\b.*$/i, '').trim(); if (b) base = b; }
+  const id = idInName(base);
   return { title: KNOWN[id] || tidy(base) || base, titleId: id };
 }
 function info(file) { return { title: title(file), titleId: titleId(file), folder: gameRoot(file) }; }

@@ -273,6 +273,7 @@ function sanitize(cfg) {
   if ('makeBacks' in ui && typeof ui.makeBacks !== 'boolean') delete ui.makeBacks; // (Settings → Box art: made backs, on unless turned off)
   if ('wmHold' in ui && !['upright', 'sideways'].includes(ui.wmHold)) delete ui.wmHold;
   if ('wmSpeed' in ui) { const n = +ui.wmSpeed; if (Number.isFinite(n) && n >= .8 && n <= 3) ui.wmSpeed = Math.round(n * 10) / 10; else delete ui.wmSpeed; }
+  if ('qmHide' in ui) ui.qmHide = (Array.isArray(ui.qmHide) ? ui.qmHide : []).filter(v => typeof v === 'string' && /^[a-z0-9-]{1,24}$/.test(v)).slice(0, 40); // (fork) quick menu: the rows and buttons the player hid
   if ('sw2Last' in ui) { const o = {}; if (isObj(ui.sw2Last)) for (const [k, v] of Object.entries(ui.sw2Last).slice(-300)) if (typeof v === 'string' && v.length <= 600 && k.length <= 900) o[k] = v; ui.sw2Last = o; }
   for (const [k, lo, hi] of [['volume', 0, 1], ['ambientLevel', 0, .06], ['musicLevel', 0, 1]]) { const n = +ui[k]; ui[k] = typeof ui[k] === 'number' || (typeof ui[k] === 'string' && ui[k].trim() !== '') ? (Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d[k]) : d[k]; }
   ui.museumStyle = isObj(ui.museumStyle) ? ui.museumStyle : {};

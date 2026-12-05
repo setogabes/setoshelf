@@ -255,11 +255,15 @@ async function pcCase(job) {
   const W = part === 'spine' ? 68 : 600, H = 900, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
   const cover = (img, x, y, w, h) => { const k = Math.max(w / img.width, h / img.height), sw = w / k, sh = h / k; g.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, w, h); };
+  // (fork) with a crop ({ z: zoom 1-8, x, y: 0-1, which part shows}) the picture is placed by the player's zoom / pan instead of centred
+  const place = (img, x, y, w, h) => { const cr = job.crop; if (!cr) return cover(img, x, y, w, h);
+    const z = Math.max(1, Math.min(8, +cr.z || 1)), px = Math.max(0, Math.min(1, cr.x == null ? .5 : +cr.x)), py = Math.max(0, Math.min(1, cr.y == null ? .5 : +cr.y)), k = Math.max(w / img.width, h / img.height) * z, dw = img.width * k, dh = img.height * k;
+    g.drawImage(img, x - (dw - w) * px, y - (dh - h) * py, dw, dh); };
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-  if (part === 'front') cover(art, 0, 0, W, H);
+  if (part === 'front') place(art, 0, 0, W, H);
   else if (part === 'back') { if (art) { // (fork) a portrait picture (SteamGridDB's 600x900) fills the whole case, so it lines up with the layout; a wide one keeps the top strip
       const portrait = art.width / art.height < 0.9, H2 = portrait ? H : PC_CASE.backArtH;
-      g.save(); g.beginPath(); g.rect(0, 0, W, H2); g.clip(); cover(art, 0, 0, W, H2); g.restore(); } }
+      g.save(); g.beginPath(); g.rect(0, 0, W, H2); g.clip(); place(art, 0, 0, W, H2); g.restore(); } }
   else if (art && job.crop) { // (fork) the zoom / pan / blur the player chose: the picture covers the spine (a little bigger while blurred, so the blur has no clear edge); zoom 1 = the whole height
     const cr = job.crop, bl = Math.max(0, Math.min(30, +cr.blur >= 0 ? +cr.blur : PC_CASE.spineBlur)), m = Math.round(bl * 3), fw = W + 2 * m, fh = H + 2 * m;
     const t = document.createElement('canvas'); t.width = fw; t.height = fh; const x = t.getContext('2d'); x.imageSmoothingQuality = 'high';

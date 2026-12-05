@@ -53,8 +53,8 @@
 .qm-row.on .qm-vbar{background:rgba(16,18,26,.18)}.qm-row.on .qm-vbar i,.qm-row.on .qm-vbar b{background:#10121a}.qm-row.on .qm-vbar b{opacity:1}
 .qm-num{font-size:13px;min-width:44px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-dim)}.qm-row.on .qm-num{color:#10121a}
 /* the game's own buttons */
-.qm-acts{display:flex;gap:8px;padding:0 0 14px}
-.qm-act{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 0 10px;border-radius:16px;border:1px solid var(--line);background:none;font:inherit;font-size:12px;color:var(--ink-dim);cursor:pointer;
+.qm-acts{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px} /* (fork) wraps if a sixth button (Rename) doesn't fit */
+.qm-act{flex:1 1 56px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 0 10px;border-radius:16px;border:1px solid var(--line);background:none;font:inherit;font-size:12px;color:var(--ink-dim);cursor:pointer;
   transition:background .2s,color .2s,border-color .2s,transform .2s cubic-bezier(.3,.9,.3,1),box-shadow .2s}
 .qm-act svg{width:20px;height:20px;color:var(--ink)}
 .qm-act.on{background:#ebebf0;color:#10121a;border-color:transparent;transform:translateY(-2px);box-shadow:0 8px 30px -10px var(--sel-glow,rgba(120,140,255,.55))}

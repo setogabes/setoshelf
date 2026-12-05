@@ -34,7 +34,7 @@ contextBridge.exposeInMainWorld('trustyshelf', {
   detect: () => call('detect'),
   emulatorsFound: systemId => call('detect:emulators', { systemId }), // ((T)rustyShelf) every emulator found for a console
   emulatorsIn: dir => call('detect:folder', { dir }), // ((T)rustyShelf) portable emulators in a folder you pick
-  scan: () => call('library:scan'),
+  scan: () => call('library:scan'), forgetScan: () => call('library:forget'),
   scanIfChanged: () => call('library:scan', { ifChanged: true }),
   cachedLibrary: () => call('library:cached'),
   homeMeta: meta => ipcRenderer.send('home:meta', meta),
@@ -72,6 +72,7 @@ contextBridge.exposeInMainWorld('trustyshelf', {
   pcCoverUse: (id, key, part) => call('pccover:use', { id, key, part }),
   pcCoverOwn: (id, part) => call('pccover:own', { id, part }),
   pcSpineStage: (id, key) => call('pccover:spineStage', { id, key }), pcSpineStageOwn: id => call('pccover:spineStageOwn', { id }), pcSpineEdit: id => call('pccover:spineEdit', { id }), pcSpineSave: (id, crop) => call('pccover:spineSave', { id, crop }), pcSpineCancel: id => call('pccover:spineCancel', { id }), // (fork) the spine's crop editor
+  pcPartStage: (id, key, part) => call('pccover:partStage', { id, key, part }), pcPartStageOwn: (id, part) => call('pccover:partStageOwn', { id, part }), pcPartEdit: (id, part) => call('pccover:partEdit', { id, part }), pcPartSave: (id, part, crop) => call('pccover:partSave', { id, part, crop }), pcPartCancel: (id, part) => call('pccover:partCancel', { id, part }), // (fork) the crop editor for the front and back
   pcCoverReset: (id, part) => call('pccover:reset', { id, part }),
   pcCoverMissing: () => call('pccover:missing'), // (beta.9) custom games with no cover chosen yet
   renameGame: o => call('game:rename', o), // (beta.5) { systemId, file } or { id }, and title ('' = back to the file's name)

@@ -1085,6 +1085,7 @@ const scanOnce = () => {
   scanning = run.finally(() => { if (scanning === mine) scanning = null; }); const mine = scanning; scanCfg = scanSig();
   return scanning;
 };
+handle('library:forget', async () => { scanForget(); return true; }); // (fork) the quick menu's Rescan: past the kept scan
 handle('library:scan', async (arg) => { const lib = await scanOnce(), json = JSON.stringify(lib); lastLib = lib; artstudio.forget();
   // ifChanged: the shelf already shows last session's library; when nothing changed, say so instead of sending the
   // whole library (about a megabyte) back for the screen to unpack and compare, which stalled the shelf as it appeared
@@ -2222,6 +2223,19 @@ handle('pccover:spineStageOwn', async ({ id }) => {
 handle('pccover:spineEdit', async ({ id }) => { pcGameOf(id); return pcSpineView(await pccovers.spineEditInfo(id, false)); });
 handle('pccover:spineSave', async ({ id, crop }) => { pcGameOf(id); await pccovers.saveSpine(id, crop); pcCoverChanged(); return { ok: true }; });
 handle('pccover:spineCancel', async ({ id }) => { pcGameOf(id); pccovers.cancelSpine(id); return { ok: true }; });
+// (fork) front and back: the spine's crop editor for them too (part: 'front' or 'back')
+const pcEditPart = part => (part === 'back' ? 'back' : 'front');
+const pcPartView = async (r, part) => ({ ...r, label: 'data:image/png;base64,' + (await pcLabel(part)).toString('base64') });
+handle('pccover:partStage', async ({ id, key, part }) => { pcGameOf(id); const P = pcEditPart(part); return pcPartView(await pccovers.stagePart(id, P, key), P); });
+handle('pccover:partStageOwn', async ({ id, part }) => {
+  pcGameOf(id); const P = pcEditPart(part);
+  const r = await dialog.showOpenDialog(alive() ? win : undefined, { title: 'Choose a picture for the ' + P, properties: ['openFile'], filters: [{ name: 'Pictures', extensions: ['jpg', 'jpeg', 'png', 'webp'] }] });
+  if (r.canceled || !r.filePaths || !r.filePaths[0]) return { ok: false, canceled: true };
+  return pcPartView(await pccovers.stagePartFile(id, P, r.filePaths[0]), P);
+});
+handle('pccover:partEdit', async ({ id, part }) => { pcGameOf(id); const P = pcEditPart(part); return pcPartView(pccovers.partEditInfo(id, P, false), P); });
+handle('pccover:partSave', async ({ id, part, crop }) => { pcGameOf(id); await pccovers.savePartCrop(id, pcEditPart(part), crop); pcCoverChanged(); return { ok: true }; });
+handle('pccover:partCancel', async ({ id, part }) => { pcGameOf(id); pccovers.cancelPart(id, pcEditPart(part)); return { ok: true }; });
 handle('pccover:own', async ({ id, part }) => {
   pcGameOf(id);
   const r = await dialog.showOpenDialog(alive() ? win : undefined, { title: pcPartOf(part) ? `Choose a picture for the ${pcPartOf(part) === 'spinebg' ? 'spine' : pcPartOf(part) === 'spine' ? 'logo' : pcPartOf(part)}` : 'Choose a cover', properties: ['openFile'], filters: [{ name: 'Pictures', extensions: ['jpg', 'jpeg', 'png', 'webp'] }] });

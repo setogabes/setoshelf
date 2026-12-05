@@ -36,7 +36,7 @@ const updNewer=()=>{if(!/[?&]update=newer/.test(location.search))return null;con
   const md=["## "+a.title,"",...(a.highlights||[]).map(h=>"- "+h),"",...(a.sections||[]).flatMap(x=>["### "+x.h,"",...x.items.map(i=>"- **"+i[0]+"**: "+i[1]),""])].join("\n");
   return {current:b.version,latest:a.version,newer:true,url:"https://github.com/GGStonks/t-rustyshelf/releases/tag/v"+a.version,notes:md,links:{page:"https://github.com/GGStonks/t-rustyshelf",releases:"https://github.com/GGStonks/t-rustyshelf/releases",issues:"https://github.com/GGStonks/t-rustyshelf/issues/new/choose"},checkedAt:Date.now()}};
 const SW2=/[?&]sw2=1/.test(location.search),PCX=/[?&]pcx=1/.test(location.search);let customPick=0; // (supalii: each "Add one program" picks a new program)
-if(SW2){consoles.push({id:"sw2",name:"Switch 2",emulatorName:"Eglantine",exeNames:["eglantine.exe"],extensions:["nsp","xci","nup"],gameArgs:'-f -g "{rom}"'});titles.sw2=["Glimmer Kart","Hollow Ridge","Tidal Run"];emu.sw2="Switch 2 emu\\Selvet Forks\\performance-6\\eglantine.exe";folder.sw2="Switch 2"}
+if(SW2){consoles.push({id:"sw2",name:"Switch 2",emulatorName:"Eglantine",exeNames:["eglantine.exe"],extensions:["nsp","xci","nup","nx"],gameArgs:'-f -g "{rom}"'});titles.sw2=["Glimmer Kart","Hollow Ridge","Tidal Run"];emu.sw2="Switch 2 emu\\Selvet Forks\\performance-6\\eglantine.exe";folder.sw2="Switch 2"}
 // ?retro=1 (beta.6 device test): a few of the retro shelves (RetroArch, DuckStation) with games, for their cases, titles,
 // Settings pages and the wizard
 const RETRO=/[?&]retro=1/.test(location.search);

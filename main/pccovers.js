@@ -60,8 +60,8 @@ async function saveSrc(id, kind, buf, ext) {
 }
 const clampN = (v, a, b, d) => { v = +v; return Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d; };
 // (fork) the zoom / pan / blur picked for the picture behind the spine's logo: { z: zoom 1-8, x, y: 0-1 (which part of the picture shows), blur }
-const cropFile = id => path.join(srcDir(), safeId(id) + '-spinebg.crop.json');
-function readCrop(id) { try { const c = JSON.parse(fs.readFileSync(cropFile(id), 'utf8')); return { z: clampN(c.z, 1, 8, 1), x: clampN(c.x, 0, 1, .5), y: clampN(c.y, 0, 1, .5), blur: clampN(c.blur, 0, 30, 15) }; } catch { return null; } }
+const cropFile = (id, kind = 'spinebg') => path.join(srcDir(), safeId(id) + '-' + kind + '.crop.json'); // (kind: spinebg, or front / back: the same zoom / pan for those pictures)
+function readCrop(id, kind = 'spinebg') { try { const c = JSON.parse(fs.readFileSync(cropFile(id, kind), 'utf8')); return { z: clampN(c.z, 1, 8, 1), x: clampN(c.x, 0, 1, .5), y: clampN(c.y, 0, 1, .5), blur: clampN(c.blur, 0, 30, 15) }; } catch { return null; } }
 const genMark = id => path.join(partsDir(), safeId(id) + '-spine.gen'); // (there: the spine was made by the layout, not picked as a file)
 const keys0 = id => last.get(String(id)) || {};
 // the spine, made from the front's picture (or the chosen front, or none) and the logo, if there is one
@@ -76,13 +76,13 @@ async function refreshSpine(id, force, msg = ['Making the spine from the front�
   await savePart(id, 'spine', buf, 'png'); fs.mkdirSync(partsDir(), { recursive: true }); await fs.promises.writeFile(genMark(id), '1'); lap(id, 'spine', t0);
 }
 // a front picture + the layout, saved as the game's cover; the spine follows it
-async function applyFront(id, buf, ext, layout = true) {
+async function applyFront(id, buf, ext, layout = true, crop = null) {
   if (!o.pcCase || !layout) { dropSrc(id, 'front'); return save(id, buf, ext); }
   prog(id, 'Applying the PC GAME layout to the front…', 55); const t0 = Date.now();
-  const made = await o.pcCase({ part: 'front', data: buf });
+  const made = await o.pcCase({ part: 'front', data: buf, crop });
   if (!made) throw new Error("Couldn't prepare that cover. Try again in a moment.");
   lap(id, 'front layout', t0); prog(id, 'Saving the front…', 72);
-  await saveSrc(id, 'front', buf, ext); const dest = await save(id, made, 'jpg');
+  await saveSrc(id, 'front', buf, ext); if (!crop) { try { fs.unlinkSync(cropFile(id, 'front')); } catch {} } const dest = await save(id, made, 'jpg');
   try { await refreshSpine(id, true); } catch (e) { o.log('PC spine not made:', e.message); }
   return dest;
 }
@@ -93,7 +93,7 @@ async function applyPart(id, part, buf, ext) {
     prog(id, 'Applying the PC GAME layout to the back…', 60); const t0 = Date.now();
     const made = await o.pcCase({ part: 'back', data: buf }); if (!made) throw new Error("Couldn't make the back. Try again in a moment.");
     lap(id, 'back layout', t0); prog(id, 'Saving the back…', 90);
-    await saveSrc(id, 'back', buf, ext); return savePart(id, 'back', made, 'jpg');
+    await saveSrc(id, 'back', buf, ext); try { fs.unlinkSync(cropFile(id, 'back')); } catch {} return savePart(id, 'back', made, 'jpg');
   }
   if (part === 'spinebg') { await saveSrc(id, 'spinebg', buf, ext); await refreshSpine(id, true, ['Making the spine with this picture…', 60]); return partCover(id, 'spine'); } // (the picture is the spine's blurred background; no layout of its own)
   await saveSrc(id, 'logo', buf, ext); await refreshSpine(id, true, ['Making the spine with the logo…', 60]); return partCover(id, 'spine');
@@ -102,7 +102,7 @@ async function applyPart(id, part, buf, ext) {
 async function revertPart(id, part) {
   id = String(id); if (!PARTS.includes(part) && part !== 'spinebg') return;
   if (part === 'spinebg') { dropSrc(id, 'spinebg'); dropSrc(id, 'spinebg-pending'); try { fs.unlinkSync(cropFile(id)); } catch {} if (isFile(genMark(id))) { try { await refreshSpine(id, true); } catch {} } return; } // (back to the front, blurred)
-  if (part === 'back') { dropSrc(id, 'back'); resetPart(id, 'back'); return; }
+  if (part === 'back') { dropSrc(id, 'back'); dropSrc(id, 'back-pending'); try { fs.unlinkSync(cropFile(id, 'back')); } catch {} resetPart(id, 'back'); return; }
   dropSrc(id, 'logo');
   if (isFile(genMark(id))) { try { await refreshSpine(id, true); return; } catch {} }
   resetPart(id, 'spine'); try { fs.unlinkSync(genMark(id)); } catch {}
@@ -388,4 +388,49 @@ async function saveSpine(id, crop) {
   await refreshSpine(id, true, ['Making the spine with this picture…', 60]); prog(id, 'Done', 100); return partCover(id, 'spine');
 }
 function cancelSpine(id) { dropSrc(String(id), 'spinebg-pending'); }
-module.exports = { spineEditInfo, stageSpine, stageSpineFile, saveSpine, cancelSpine, useFrontFile, usePartFile, partCover, resetPart, ownPart, init, cover, autoCover, fetchAuto, fillMissing, consoleCover, saveConsole, consolePlat, folderCover, options, use, own, reset: async id => { id = String(id); clear(id); dropSrc(id, 'front'); if (isFile(genMark(id))) { try { await refreshSpine(id, true); } catch {} } }, revertPart, refreshSpine };
+
+// (fork) Front and back: the same zoom / pan editor as the spine. The picture is staged first (downloaded or read, not applied), the player
+// moves a window over it, and Save makes the front / back from it with the PC case layout on top. kind: 'front' or 'back'
+const editKind = k => (k === 'back' ? 'back' : 'front');
+function partEditInfo(id, part, pending) {
+  id = String(id); part = editKind(part);
+  const f = (pending && srcFile(id, part + '-pending')) || srcFile(id, part); // (no fallback to the finished cover: it already has the layout on it)
+  if (!f) throw new Error('This ' + part + ' has no picture to adjust yet. Pick one first.');
+  return { ok: true, part, src: o.fileUrl(f), crop: readCrop(id, part) || { z: 1, x: .5, y: .5, blur: 0 }, pending: !!(pending && srcFile(id, part + '-pending')) };
+}
+async function stagePartFile(id, part, file) {
+  part = editKind(part);
+  const ext = String(path.extname(file)).slice(1).toLowerCase().replace('jpeg', 'jpg'); if (!EXTS.includes(ext)) throw new Error('Pick a JPG, PNG or WebP picture.');
+  const st = await fs.promises.stat(file); if (st.size > 25e6) throw new Error('That picture is too big (over 25 MB).');
+  const buf = await fs.promises.readFile(file); if (!isImg(buf)) throw new Error('That picture is not usable.');
+  await saveSrc(String(id), part + '-pending', buf, ext); return partEditInfo(id, part, true);
+}
+async function stagePart(id, part, key) {
+  id = String(id); part = editKind(part);
+  const k = (last.get(part === 'back' ? id + '|back' : id) || {})[String(key || '')]; if (!k) throw new Error('That picture isn\'t in the list any more. Open the picker again.');
+  if (k.consoleBox) throw new Error("That one is a whole console box: use it as it is.");
+  warm(); let buf = null, ext = 'jpg';
+  if (k.file) { buf = await fs.promises.readFile(k.file); ext = extOf(k.file, buf); }
+  else { let u = null; for (const x of (k.urls || [k.url])) { buf = await download(id, 'Downloading the picture…', 3, 55)(x); if (buf && isImg(buf)) { u = x; break; } buf = null; } if (!buf) throw new Error("Couldn't download that picture. Check the connection and try again."); ext = extOf(u, buf); }
+  if (!isImg(buf)) throw new Error("Couldn't download that picture. Check the connection and try again.");
+  await saveSrc(id, part + '-pending', buf, ext); prog(id, 'Done', 100); return partEditInfo(id, part, true);
+}
+async function savePartCrop(id, part, crop) {
+  id = String(id); part = editKind(part);
+  const from = srcFile(id, part + '-pending') || srcFile(id, part);
+  if (!from) throw new Error('This ' + part + ' has no picture to adjust yet. Pick one first.');
+  if (!o.pcCase) throw new Error("The picture helper isn't ready. Try again in a moment.");
+  const buf = await fs.promises.readFile(from), ext = String(path.extname(from)).slice(1).toLowerCase() || 'jpg';
+  const c = { z: clampN(crop && crop.z, 1, 8, 1), x: clampN(crop && crop.x, 0, 1, .5), y: clampN(crop && crop.y, 0, 1, .5), blur: 0 };
+  warm(); prog(id, 'Making the ' + part + ' with this picture…', 55);
+  const made = await o.pcCase({ part, data: buf, crop: c }); if (!made) throw new Error("Couldn't make the " + part + ". Try again in a moment.");
+  prog(id, 'Saving the ' + part + '…', 85);
+  await saveSrc(id, part, buf, ext); dropSrc(id, part + '-pending');
+  fs.mkdirSync(srcDir(), { recursive: true }); await fs.promises.writeFile(cropFile(id, part), JSON.stringify(c));
+  let dest;
+  if (part === 'front') { dest = await save(id, made, 'jpg'); try { await refreshSpine(id, true); } catch (e) { o.log('PC spine not made:', e.message); } }
+  else dest = await savePart(id, 'back', made, 'jpg');
+  prog(id, 'Done', 100); o.log('PC ' + part + ' made with a crop:', id); return dest;
+}
+function cancelPart(id, part) { dropSrc(String(id), editKind(part) + '-pending'); }
+module.exports = { partEditInfo, stagePart, stagePartFile, savePartCrop, cancelPart, spineEditInfo, stageSpine, stageSpineFile, saveSpine, cancelSpine, useFrontFile, usePartFile, partCover, resetPart, ownPart, init, cover, autoCover, fetchAuto, fillMissing, consoleCover, saveConsole, consolePlat, folderCover, options, use, own, reset: async id => { id = String(id); clear(id); dropSrc(id, 'front'); dropSrc(id, 'front-pending'); try { fs.unlinkSync(cropFile(id, 'front')); } catch {} if (isFile(genMark(id))) { try { await refreshSpine(id, true); } catch {} } }, revertPart, refreshSpine };

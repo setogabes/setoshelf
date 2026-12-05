@@ -43,7 +43,7 @@ function* walkG(dir, exts, depth, out, gameFile) {
     if (!isFileE) continue;
     if (gameFile) { if (ent.name.toLowerCase() === gameFile) out.push(full); continue; }
     const ext = path.extname(ent.name).slice(1).toLowerCase();
-    if (exts.includes(ext) && !SKIP_NAME.test(ent.name)) out.push(full);
+    if (exts.includes(ext) && (!SKIP_NAME.test(ent.name) || ext === 'nx')) out.push(full); // (fork) a Switch 2 .nx is the game with its update / DLC packed in ("Game + Update 1.8.0.nx"): the name says so, it is not an update on its own
     // (beta.10) Xbox 360 Games on Demand / Arcade: a package with no extension in a content-type folder (…\00007000\<hash>);
     // its header decides later (x360.stfsInfo) whether it's a game
     else if (!ext && exts.includes('stfs') && x360.isStfsCandidate(full)) out.push(full);
